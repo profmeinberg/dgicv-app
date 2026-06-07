@@ -1,0 +1,1634 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Desenho e Gestão Integrada de Canais de Vendas — Workbook do Grupo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,400&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16202c;
+  --ink-soft:#33414f;
+  --paper:#f4efe6;
+  --paper-2:#fbf8f2;
+  --line:#d9cfbe;
+  --line-strong:#b9ab93;
+  --teal:#0e5c5b;
+  --teal-d:#0a4544;
+  --ochre:#c4711f;
+  --ochre-l:#e09a4a;
+  --crit1:#2f8f5b;
+  --crit2:#d39a23;
+  --crit3:#c0452f;
+  --white:#ffffff;
+  --shadow:0 1px 2px rgba(22,32,44,.06),0 8px 24px -12px rgba(22,32,44,.18);
+  --radius:14px;
+  --maxw:1040px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Archivo',system-ui,sans-serif;
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 90% -10%, rgba(14,92,91,.10), transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(196,113,31,.10), transparent 55%),
+    var(--paper);
+  line-height:1.5;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:'Fraunces',Georgia,serif;font-weight:600;line-height:1.15;margin:0}
+a{color:var(--teal)}
+button{font-family:inherit}
+
+/* ---------- TOP BAR ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:linear-gradient(180deg,var(--teal-d),var(--teal));
+  color:#f3efe6;
+  border-bottom:3px solid var(--ochre);
+}
+.topbar-inner{max-width:var(--maxw);margin:0 auto;padding:12px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.brand{display:flex;flex-direction:column;flex:1;min-width:240px}
+.brand .kicker{font-size:11px;letter-spacing:.18em;text-transform:uppercase;opacity:.8;font-weight:600}
+.brand h1{font-size:20px;color:#fff;letter-spacing:.2px}
+.brand .sub{font-size:12.5px;opacity:.85;margin-top:1px}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+.btn{
+  border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.08);color:#fff;
+  padding:8px 13px;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer;
+  display:inline-flex;align-items:center;gap:6px;transition:.15s;
+}
+.btn:hover{background:rgba(255,255,255,.2)}
+.btn.solid{background:var(--ochre);border-color:var(--ochre)}
+.btn.solid:hover{background:var(--ochre-l)}
+.btn svg{width:15px;height:15px}
+.savedflag{font-size:11.5px;opacity:.85;align-self:center}
+
+/* ---------- LAYOUT ---------- */
+.wrap{max-width:var(--maxw);margin:0 auto;padding:22px 20px 80px;display:grid;grid-template-columns:236px 1fr;gap:26px;align-items:start}
+.nav{position:sticky;top:84px}
+.nav ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:3px}
+.nav .navhead{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);font-weight:700;margin:14px 8px 6px}
+.nav li button{
+  width:100%;text-align:left;border:none;background:transparent;cursor:pointer;
+  padding:9px 11px;border-radius:9px;font-size:13.3px;color:var(--ink-soft);font-weight:500;
+  display:flex;align-items:center;gap:9px;transition:.13s;border:1px solid transparent;
+}
+.nav li button:hover{background:var(--paper-2)}
+.nav li button.active{background:var(--white);color:var(--ink);font-weight:600;border-color:var(--line);box-shadow:var(--shadow)}
+.nav .dot{width:22px;height:22px;border-radius:7px;flex:0 0 auto;display:grid;place-items:center;font-size:11px;font-weight:700;background:var(--paper);border:1px solid var(--line);color:var(--ink-soft);font-family:'Fraunces',serif}
+.nav li button.active .dot{background:var(--teal);color:#fff;border-color:var(--teal)}
+.nav li button.done .dot{background:var(--crit1);color:#fff;border-color:var(--crit1)}
+
+/* ---------- MAIN ---------- */
+.main{min-width:0}
+.section{display:none;animation:fade .25s ease}
+.section.show{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+.card{background:var(--white);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:24px 26px;margin-bottom:20px}
+.exhead{margin-bottom:6px;display:flex;align-items:flex-start;gap:14px}
+.exnum{font-family:'Fraunces',serif;font-size:30px;font-weight:600;color:var(--ochre);line-height:1;min-width:34px}
+.exhead h2{font-size:22px;color:var(--ink)}
+.exhead .bloco{font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:3px}
+.lead{color:var(--ink-soft);font-size:14px;margin:10px 0 4px}
+
+.callout{background:linear-gradient(180deg,#fbf6ec,#f7f0e2);border:1px solid var(--line);border-left:4px solid var(--ochre);border-radius:10px;padding:13px 16px;margin:14px 0;font-size:13.3px;color:var(--ink-soft)}
+.callout strong{color:var(--ink)}
+.callout.teal{border-left-color:var(--teal);background:linear-gradient(180deg,#eef5f4,#e7f0ef)}
+
+.fieldgrid{display:grid;gap:13px;margin:14px 0}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--ink);margin-bottom:5px;letter-spacing:.02em}
+.field .hint{font-weight:400;color:var(--ink-soft);font-size:11.5px}
+input[type=text],textarea,select{
+  width:100%;font-family:inherit;font-size:13.5px;color:var(--ink);
+  background:var(--paper-2);border:1px solid var(--line);border-radius:8px;padding:9px 11px;transition:.13s;
+}
+textarea{resize:vertical;min-height:60px;line-height:1.45}
+input:focus,textarea:focus,select:focus{outline:none;border-color:var(--teal);background:#fff;box-shadow:0 0 0 3px rgba(14,92,91,.12)}
+select{cursor:pointer}
+
+.subhead{font-family:'Fraunces',serif;font-size:16.5px;font-weight:600;color:var(--ink);margin:22px 0 6px;display:flex;align-items:center;gap:9px}
+.subhead .bar{width:5px;height:18px;border-radius:3px;background:var(--ochre)}
+
+/* tables */
+.tbl{width:100%;border-collapse:collapse;margin:10px 0;font-size:12.8px}
+.tbl th{background:var(--teal);color:#fff;font-weight:600;text-align:left;padding:8px 10px;font-size:12px;letter-spacing:.02em;border:1px solid var(--teal-d)}
+.tbl td{border:1px solid var(--line);padding:6px 8px;vertical-align:top;background:#fff}
+.tbl tr:nth-child(even) td{background:#fcfaf5}
+.tbl textarea{min-height:42px;border:1px solid transparent;background:transparent;padding:5px 6px}
+.tbl textarea:focus{border-color:var(--teal);background:#fff}
+.tbl input[type=text]{border:1px solid transparent;background:transparent;padding:5px 6px}
+.tbl input[type=text]:focus{border-color:var(--teal);background:#fff}
+.rowlabel{font-weight:700;background:#f3ece0 !important;color:var(--ink);white-space:nowrap}
+
+/* criticality / level chips */
+.chips{display:inline-flex;gap:4px}
+.chip{cursor:pointer;border:1px solid var(--line-strong);background:#fff;border-radius:7px;padding:4px 9px;font-size:11.5px;font-weight:700;color:var(--ink-soft);transition:.12s;min-width:30px;text-align:center}
+.chip:hover{border-color:var(--teal)}
+.chip.sel{background:var(--teal);color:#fff;border-color:var(--teal)}
+.chip.c1.sel{background:var(--crit1);border-color:var(--crit1)}
+.chip.c2.sel{background:var(--crit2);border-color:var(--crit2)}
+.chip.c3.sel{background:var(--crit3);border-color:var(--crit3)}
+
+/* exercise 4 variable blocks (cores por grupo via --gc / --gcs) */
+.varblock{border:1px solid var(--line);border-radius:11px;overflow:hidden;margin:12px 0}
+.varblock>summary{cursor:pointer;list-style:none;padding:11px 15px;background:var(--gcs,#f3ece0);border-left:5px solid var(--gc,var(--ochre));display:flex;align-items:center;gap:11px;font-weight:700;font-size:14px;color:var(--ink)}
+.varblock>summary::-webkit-details-marker{display:none}
+.varblock>summary .gtot{margin-left:auto;font-family:'Fraunces',serif;font-size:14px;background:#fff;border:1px solid var(--line);border-radius:20px;padding:2px 13px;color:var(--gc,var(--teal));font-weight:700;min-width:34px;text-align:center}
+.varblock[open]>summary .chev{transform:rotate(90deg)}
+.varblock .chev{transition:.2s;color:var(--gc,var(--ochre))}
+.varlist{padding:4px 0}
+.varitem{border-top:1px solid var(--line);border-left:5px solid var(--gc,var(--line));padding:11px 15px}
+.varitem:first-child{border-top:none}
+.varitem:nth-child(even){background:#fcfaf5}
+.varhead{margin-bottom:8px}
+.varname{display:block;font-weight:700;font-size:13.3px;color:var(--ink)}
+.varexp{display:block;font-size:11.6px;color:var(--ink-soft);line-height:1.35;margin-top:2px}
+.vargrid{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:center}
+.pole{font-size:11.4px;color:var(--ink-soft);line-height:1.32}
+.pole b{display:block;color:var(--ink);font-size:12.3px;margin-bottom:1px}
+.pole-l{text-align:right;border-right:2px solid var(--gcs,var(--line));padding-right:12px}
+.pole-r{text-align:left;border-left:2px solid var(--gcs,var(--line));padding-left:12px}
+.cells{display:flex;gap:6px}
+.vcell{width:40px;height:40px;border-radius:9px;border:2px solid var(--line-strong);background:#fff;font-family:'Fraunces',serif;font-weight:700;font-size:17px;color:#bcae97;cursor:pointer;transition:.12s}
+.vcell:hover{border-color:var(--gc,var(--teal));color:var(--gc,var(--teal))}
+.vcell.sel{background:var(--gc,var(--teal));color:#fff;border-color:var(--gc,var(--teal));box-shadow:0 4px 12px -4px var(--gc,var(--teal))}
+.celltips{display:grid;grid-template-columns:1fr 1fr 1fr;gap:6px;margin-top:6px;font-size:9.6px;color:var(--ink-soft);text-align:center}
+.celltips span:first-child{text-align:right;padding-right:6px}
+.celltips span:last-child{text-align:left;padding-left:6px}
+
+/* reference card (Identificação) */
+.reffields{display:flex;flex-direction:column;gap:9px;font-size:12.8px;color:var(--ink-soft);line-height:1.5}
+.reffields>div{padding-bottom:9px;border-bottom:1px dashed var(--line)}
+.reffields>div:last-child{border-bottom:none}
+.reflab{display:block;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--teal);font-weight:700;margin-bottom:2px}
+
+/* criticality legend + Ex1 tables */
+.critlegend{display:flex;flex-wrap:wrap;gap:8px 18px;background:linear-gradient(180deg,#fbf6ec,#f7f0e2);border:1px solid var(--line);border-radius:10px;padding:11px 15px;margin:10px 0;font-size:12.2px;color:var(--ink-soft);align-items:center}
+.critlegend strong{color:var(--ink);margin-right:4px}
+.critlegend span{display:inline-flex;align-items:center;gap:6px}
+.critlegend b{width:22px;height:22px;border-radius:6px;display:inline-grid;place-items:center;color:#fff;font-family:'Fraunces',serif;font-size:12px}
+.c3b{background:var(--crit3)} .c2b{background:var(--crit2);color:#23211a} .c1b{background:var(--crit1)}
+.tbl-ex1 .flux{white-space:nowrap;background:#f3ece0 !important;vertical-align:middle;text-align:center;font-size:12.5px}
+.tbl-ex1 .taskcell{font-weight:600;color:var(--ink);background:#fbf7f0;white-space:normal}
+.critchk{width:18px;height:18px;cursor:pointer;accent-color:var(--teal)}
+
+/* Ex3 dropdowns */
+.tbl-ex3 .prio-sel{width:100%;border:1px solid var(--line);background:#fff;font-size:12.3px;padding:7px 8px;border-radius:7px;cursor:pointer}
+.tbl-ex3 .sacr-cell{font-size:12.4px;color:var(--ink);font-weight:600;background:#f3ece0 !important;vertical-align:middle}
+.auto-empty{color:var(--ink-soft);font-weight:400;font-style:italic;font-size:11.3px}
+
+/* Ex5 reference tags */
+.exref{color:var(--teal);font-weight:600;font-size:11px}
+
+@media(max-width:860px){
+  .vargrid{grid-template-columns:1fr;gap:8px}
+  .pole-l{text-align:left;border-right:none;border-bottom:2px solid var(--gcs);padding-right:0;padding-bottom:6px}
+  .pole-r{border-left:none;border-top:2px solid var(--gcs);padding-left:0;padding-top:6px}
+  .cells{justify-content:center}
+  .critlegend{flex-direction:column;align-items:flex-start}
+}
+
+/* score panel */
+.scorewrap{position:sticky;bottom:0;z-index:20;margin-top:18px}
+.scorecard{background:var(--ink);color:#f3efe6;border-radius:14px;padding:18px 20px;box-shadow:0 14px 40px -14px rgba(0,0,0,.5)}
+.scoregrid{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-bottom:14px}
+.scell{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:9px;padding:8px;text-align:center}
+.scell .lab{font-size:9.5px;letter-spacing:.04em;text-transform:uppercase;opacity:.75}
+.scell .val{font-family:'Fraunces',serif;font-size:19px;font-weight:600;color:var(--ochre-l)}
+.scell .max{font-size:9px;opacity:.55}
+.gauge{height:14px;border-radius:8px;background:linear-gradient(90deg,#2f8f5b 0%,#2f8f5b 40%,#d39a23 45%,#d39a23 53%,#c0452f 58%,#c0452f 100%);position:relative;margin:8px 0 6px}
+.gauge .needle{position:absolute;top:-6px;width:3px;height:26px;background:#fff;border-radius:3px;box-shadow:0 0 0 2px var(--ink);transition:left .35s ease}
+.gaugelabels{display:flex;justify-content:space-between;font-size:10px;opacity:.8}
+.verdict{display:flex;align-items:baseline;gap:12px;margin-top:12px;flex-wrap:wrap}
+.verdict .total{font-family:'Fraunces',serif;font-size:34px;font-weight:600;color:#fff;line-height:1}
+.verdict .totlab{font-size:11px;opacity:.7}
+.verdict .tag{margin-left:auto;font-family:'Fraunces',serif;font-size:16px;font-weight:600;padding:6px 16px;border-radius:30px}
+.tag.direto{background:var(--crit1);color:#fff}
+.tag.hibrido{background:var(--crit2);color:#23211a}
+.tag.indireto{background:var(--crit3);color:#fff}
+.tag.incompleto{background:rgba(255,255,255,.15);color:#fff}
+
+/* progress */
+.progress{height:7px;background:var(--line);border-radius:6px;overflow:hidden;margin:4px 0 2px}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--teal),var(--ochre));transition:width .3s}
+
+/* radio level (services) */
+.lvlrow{display:flex;gap:8px;margin:6px 0 2px;flex-wrap:wrap}
+.lvl{flex:1;min-width:120px;border:1.5px solid var(--line-strong);border-radius:10px;padding:9px 11px;cursor:pointer;transition:.12s;background:#fff;text-align:center}
+.lvl:hover{border-color:var(--teal)}
+.lvl.sel{border-color:var(--teal);background:#eef5f4;box-shadow:0 0 0 3px rgba(14,92,91,.1)}
+.lvl .lt{font-weight:700;font-size:13px;color:var(--ink)}
+.lvl.sel .lt{color:var(--teal-d)}
+
+.svc{border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0;background:linear-gradient(180deg,#fff,#fdfbf6)}
+.svc .svctitle{font-family:'Fraunces',serif;font-weight:600;font-size:16px;color:var(--ink);display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.svc .svctitle .n{background:var(--ochre);color:#fff;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;font-size:13px}
+.qlabel{font-size:12px;font-weight:700;color:var(--teal-d);margin:11px 0 4px}
+
+.addrow{margin-top:8px;border:1px dashed var(--line-strong);background:transparent;color:var(--teal);font-weight:700;font-size:12.5px;padding:8px 14px;border-radius:9px;cursor:pointer;transition:.12s}
+.addrow:hover{background:var(--paper-2);border-color:var(--teal)}
+.delbtn{border:none;background:transparent;color:var(--crit3);cursor:pointer;font-weight:800;font-size:15px;padding:2px 6px;border-radius:6px}
+.delbtn:hover{background:#fbe9e6}
+
+.footer{max-width:var(--maxw);margin:30px auto 0;padding:0 20px;text-align:center;color:var(--ink-soft);font-size:12px}
+.footer hr{border:none;border-top:1px solid var(--line);margin:0 0 14px}
+
+.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%) translateY(20px);background:var(--ink);color:#fff;padding:11px 20px;border-radius:10px;font-size:13px;font-weight:600;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:.25s;z-index:200}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+
+.mini{font-size:11.5px;color:var(--ink-soft)}
+.pill{display:inline-block;background:var(--paper);border:1px solid var(--line);border-radius:20px;padding:2px 11px;font-size:11.5px;font-weight:600;color:var(--ink-soft)}
+.ctxbar{background:linear-gradient(90deg,#eef5f4,#fbf6ec);border:1px solid var(--line);border-radius:11px;padding:11px 16px;margin-bottom:18px;font-size:13px;display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.ctxbar b{color:var(--teal-d)}
+.ctxbar .warn{color:var(--ochre);font-weight:600}
+
+@media(max-width:860px){
+  .wrap{grid-template-columns:1fr}
+  .nav{position:static}
+  .nav ul{flex-direction:row;flex-wrap:wrap}
+  .nav li{flex:1 1 auto}
+  .scoregrid{grid-template-columns:repeat(3,1fr)}
+  .varrow{grid-template-columns:1fr}
+}
+
+/* ---------- gate (login) ---------- */
+#gate{position:fixed;inset:0;z-index:100;background:
+  radial-gradient(1000px 500px at 85% -10%, rgba(14,92,91,.25), transparent 60%),
+  radial-gradient(800px 460px at -5% 110%, rgba(196,113,31,.22), transparent 55%),
+  linear-gradient(160deg,#11302f,#0a2423);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;overflow:auto}
+.gatecard{width:100%;max-width:480px;background:var(--paper-2);border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 70px -20px rgba(0,0,0,.5);padding:26px 28px}
+.gatehead .kicker{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700}
+.gatehead h1{font-size:22px;color:var(--ink);margin:5px 0 6px;line-height:1.12}
+.gatesub{font-size:12.8px;color:var(--ink-soft);margin:0 0 4px}
+.gatetabs{display:flex;gap:6px;margin:18px 0 14px;background:var(--paper);border:1px solid var(--line);border-radius:11px;padding:4px}
+.gatetab{flex:1;border:none;background:transparent;padding:9px;border-radius:8px;font-size:13px;font-weight:700;color:var(--ink-soft);cursor:pointer;transition:.13s}
+.gatetab.active{background:#fff;color:var(--teal-d);box-shadow:var(--shadow)}
+.gateform .gf2{display:grid;grid-template-columns:1fr 1fr;gap:11px}
+.gateform .field{margin-bottom:11px}
+.gateform input{font-size:13.5px}
+.gatebtn{width:100%;border:none;background:var(--teal);color:#fff;font-weight:700;font-size:14.5px;padding:12px;border-radius:10px;cursor:pointer;transition:.13s;margin-top:4px}
+.gatebtn:hover{background:var(--teal-d)}
+.gatemsg{font-size:12.5px;color:var(--crit3);font-weight:600;min-height:16px;margin-bottom:6px}
+.gatemsg.ok{color:var(--crit1)}
+.gatenote{font-size:11.5px;color:var(--ink-soft);margin-top:12px;line-height:1.5;border-top:1px dashed var(--line);padding-top:11px}
+.gatefoot{color:#cfe0de;font-size:12px;margin-top:18px;text-align:center}
+.gatefoot b{color:#fff}
+
+.archiveid{font-family:'Fraunces',serif;font-size:12px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.25);border-radius:8px;padding:4px 10px;color:#fff;font-weight:600;white-space:nowrap}
+
+/* read-only identity fields on ident page */
+.lockfield input[readonly]{background:#efe7d8;color:var(--ink-soft);cursor:not-allowed}
+
+/* section nav buttons */
+.secnav{display:flex;justify-content:space-between;gap:12px;margin-top:6px}
+.secnav button{border:1px solid var(--line-strong);background:#fff;color:var(--ink);font-weight:700;font-size:13px;padding:11px 18px;border-radius:10px;cursor:pointer;transition:.13s;display:inline-flex;align-items:center;gap:8px}
+.secnav button:hover{border-color:var(--teal);color:var(--teal-d)}
+.secnav button.next{background:var(--teal);color:#fff;border-color:var(--teal);margin-left:auto}
+.secnav button.next:hover{background:var(--teal-d);color:#fff}
+.secnav button:disabled{opacity:.35;cursor:default}
+
+/* delivery / drive info panel */
+.deliverybox{background:linear-gradient(180deg,#eef5f4,#fbf6ec);border:1px solid var(--line);border-radius:12px;padding:14px 16px;font-size:12.8px;color:var(--ink-soft);line-height:1.55}
+.deliverybox h4{font-size:14px;color:var(--ink);margin-bottom:6px}
+.deliverybox .wa{font-weight:700;color:var(--teal-d)}
+
+/* professor comments */
+.profbox{border:2px dashed var(--ochre);border-radius:12px;padding:16px 18px;margin-top:8px;background:#fffdf8}
+.profbox h4{font-size:15px;color:var(--ochre);margin-bottom:4px}
+.profbox textarea{min-height:120px}
+
+/* modal de confirmação */
+.modal-ov{position:fixed;inset:0;z-index:300;background:rgba(15,25,30,.55);display:none;align-items:center;justify-content:center;padding:22px}
+.modal-ov.show{display:flex}
+.modal{background:var(--paper-2);border:1px solid var(--line);border-radius:16px;box-shadow:0 30px 70px -20px rgba(0,0,0,.5);max-width:460px;width:100%;padding:22px 24px}
+.modal h3{font-size:18px;color:var(--ink);margin-bottom:8px}
+.modalbody{font-size:13.3px;color:var(--ink-soft);line-height:1.55}
+.modalbody b{color:var(--ink)}
+.modalbody .recbox{margin-top:10px;background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:9px;padding:10px 13px;font-size:12.5px}
+.modalbtns{display:flex;gap:10px;justify-content:flex-end;margin-top:18px}
+.modalbtns .btn{padding:9px 16px;border-color:var(--line-strong);color:var(--ink-soft)}
+.modalbtns .btn:hover{background:var(--paper)}
+.modalbtns .btn.solid{background:var(--teal);color:#fff;border-color:var(--teal)}
+.modalbtns .btn.solid:hover{background:var(--teal-d)}
+.modalbtns .btn.danger{background:var(--crit3);color:#fff;border-color:var(--crit3)}
+
+/* indicador de Drive */
+.drivestat{font-size:11.5px;color:#dbe9e7;display:inline-flex;align-items:center;gap:5px;opacity:.9}
+.drivestat svg{width:14px;height:14px}
+
+/* PRINT */
+@media print{
+  @page{size:A4;margin:9mm 10mm}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact;animation:none !important;transition:none !important}
+  html,body{background:#fff !important;margin:0;font-size:11px}
+  #gate{display:none !important}
+  .topbar,.nav,.actions,.scorewrap .gauge,.addrow,.delbtn,.print-hide,.footer,.secnav,.deliverybox{display:none !important}
+  .wrap{display:block !important;max-width:100%;padding:0;gap:0}
+  .main{min-width:0;width:100%}
+  /* revela TODAS as seções com opacidade total (corrige páginas "em branco") */
+  .section,.section.show{display:block !important;opacity:1 !important;transform:none !important;animation:none !important}
+  .section{page-break-before:always;break-before:page}
+  .section:first-of-type{page-break-before:auto;break-before:auto}
+  /* COMPACTAÇÃO */
+  .card{box-shadow:none;border:1px solid #ccc;break-inside:auto;margin-bottom:8px;padding:12px 14px;border-radius:8px}
+  .lead{font-size:10.5px;margin:5px 0 2px}
+  .exhead{margin-bottom:2px}.exnum{font-size:21px;min-width:24px}.exhead h2{font-size:16px}
+  .bloco{font-size:9px}
+  .subhead{font-size:13px;margin:10px 0 3px}
+  .callout,.ctxbar{padding:7px 11px;margin:7px 0;font-size:10.5px}
+  .critlegend{padding:7px 11px;margin:6px 0;font-size:10px;gap:4px 14px}
+  .mini{font-size:9.5px}
+  .field label{font-size:10.5px;margin-bottom:2px}
+  .fieldgrid{gap:7px;margin:8px 0}
+  /* tabelas compactas */
+  .tbl{font-size:10px;margin:6px 0}
+  .tbl th{padding:4px 6px;font-size:9.7px}
+  .tbl td{padding:3px 5px}
+  /* Ex4: mantém layout horizontal e encolhe (evita empilhar do modo mobile) */
+  .vargrid{grid-template-columns:1fr auto 1fr !important;gap:8px !important}
+  .varitem{padding:5px 10px;border-left-width:4px}
+  .varhead{margin-bottom:3px}
+  .varname{font-size:10.6px}
+  .varexp{font-size:9px;margin-top:0}
+  .pole{font-size:9px;line-height:1.2}.pole b{font-size:10px}
+  .pole-l{padding-right:8px;border-right:1px solid #ddd !important;border-bottom:none !important}
+  .pole-r{padding-left:8px;border-left:1px solid #ddd !important;border-top:none !important}
+  .vcell{width:26px;height:26px;font-size:13px;border-width:1.5px}
+  .celltips{display:none !important}
+  .varblock>summary{padding:6px 11px;font-size:11.5px}
+  .varlist{padding:0}
+  /* score panel compacto */
+  .scorewrap{position:static !important;margin-top:8px}
+  .scorecard{background:#fff !important;color:#000 !important;border:1px solid #999;box-shadow:none;padding:10px 12px}
+  .scorecard .lab,.scorecard .max,.totlab,.gaugelabels{color:#444 !important}
+  .scell{background:#f5f5f5 !important;border-color:#ccc !important;padding:5px}
+  .scell .val{font-size:15px}
+  .verdict{margin-top:7px}.verdict .total{color:#000 !important;font-size:24px}
+  .tag{border:1px solid #999;font-size:13px;padding:4px 12px}
+  .gauge{height:9px;margin:5px 0 4px}
+  /* serviços compactos */
+  .svc{padding:9px 12px;margin:8px 0}
+  .svc .svctitle{font-size:13px;margin-bottom:4px}
+  .qlabel{margin:6px 0 2px;font-size:10.5px}
+  .lvl{padding:5px 8px}.lvl .lt{font-size:11px}
+  /* evita cortar elementos no meio */
+  tr,.varitem,.svc,.field,.critlegend,.callout,.ctxbar,.exhead{break-inside:avoid;page-break-inside:avoid}
+  .varblock,table{break-inside:auto}
+  textarea,input[type=text],select{border:1px solid #bbb !important;background:#fff !important;font-size:10px}
+  /* alturas mínimas enxutas; textareas crescem com o conteúdo via JS (sem cortar respostas) */
+  textarea{min-height:26px;padding:3px 5px}
+  .tbl textarea{min-height:22px}
+  .reffields{font-size:10.5px}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">
+      <span class="kicker">MBA Gestão Comercial · Trabalho em Grupo</span>
+      <h1>Desenho e Gestão Integrada de Canais de Vendas</h1>
+      <span class="sub">Prof. José Luiz Meinberg · Workbook interativo dos 8 exercícios</span>
+    </div>
+    <div class="actions">
+      <span class="drivestat" id="drivestat" style="display:none"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z"/></svg><span>Drive</span></span>
+      <span class="archiveid" id="archiveid" title="Identificador de arquivamento (nome do arquivo)"></span>
+      <span class="savedflag" id="savedflag"></span>
+      <button class="btn" onclick="manualSave()" title="Salvar agora o progresso neste navegador">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+        Salvar
+      </button>
+      <button class="btn solid" onclick="gerarPDF()" title="Gerar PDF para entrega via WhatsApp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        PDF
+      </button>
+      <button class="btn" onclick="doLogout()" title="Sair e voltar à página de abertura">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+        Sair
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ===================== PÁGINA DE ABERTURA (LOGIN) ===================== -->
+<div id="gate">
+  <div class="gatecard">
+    <div class="gatehead">
+      <span class="kicker">MBA Gestão Comercial · Prof. José Luiz Meinberg</span>
+      <h1>Desenho e Gestão Integrada de Canais de Vendas</h1>
+      <p class="gatesub">Workbook dos 8 exercícios · trabalho em grupo, salvo automaticamente ao longo das aulas.</p>
+    </div>
+
+    <div class="gatetabs">
+      <button class="gatetab active" id="tab-resume" onclick="gateTab('resume')">Retomar exercício</button>
+      <button class="gatetab" id="tab-new" onclick="gateTab('new')">Iniciar novo</button>
+    </div>
+
+    <div class="gateform">
+      <div class="gf2">
+        <div class="field"><label>MBA</label><input type="text" id="g-mba" value="Gestão Comercial"></div>
+        <div class="field"><label>Turma</label><input type="text" id="g-turma" placeholder="Ex.: 2026/1"></div>
+      </div>
+      <div class="gf2">
+        <div class="field"><label>Cidade</label><input type="text" id="g-cidade" placeholder="Ex.: Rio de Janeiro"></div>
+        <div class="field"><label>Grupo nº</label><input type="text" id="g-grupo" placeholder="Ex.: 7"></div>
+      </div>
+      <div class="field"><label>Senha do grupo <span class="hint" id="pwhint">— definida na abertura dos exercícios</span></label>
+        <input type="password" id="g-senha" placeholder="Senha do grupo"></div>
+      <div class="gatemsg" id="gatemsg"></div>
+      <button class="gatebtn" id="gatego" onclick="gateGo()">Retomar exercício</button>
+      <div class="gatenote" id="gatenote"></div>
+    </div>
+  </div>
+  <div class="gatefoot">Entrega final por <b>PDF</b> ao WhatsApp do professor · <b>55 21 98747-6366</b></div>
+</div>
+
+<div class="wrap" id="wbwrap" style="display:none">
+  <aside class="nav print-hide">
+    <ul id="navlist"></ul>
+    <div style="margin-top:16px;padding:0 8px">
+      <div class="mini" style="margin-bottom:5px;font-weight:700">Progresso geral</div>
+      <div class="progress"><span id="globalprog" style="width:0%"></span></div>
+      <div class="mini" id="globalprogtxt" style="margin-top:4px">0%</div>
+    </div>
+    <div style="margin-top:14px;padding:0 8px">
+      <button class="btn" style="border-color:var(--line-strong);color:var(--crit3);background:#fff;width:100%;justify-content:center" onclick="resetAll()">Apagar este grupo</button>
+    </div>
+  </aside>
+
+
+  <main class="main" id="main"><!-- sections injected by JS --></main>
+</div>
+
+<div class="footer print-hide">
+  <hr>
+  Workbook de apoio à disciplina · Empresa, Produto e Persona são os mesmos do Exercício 1 ao 8 · progresso salvo automaticamente neste navegador.<br>
+  Entrega final por <b>PDF</b> ao WhatsApp do professor · <b>55 21 98747-6366</b>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<div class="modal-ov" id="modalov">
+  <div class="modal">
+    <h3 id="modaltitle">Confirmar</h3>
+    <div class="modalbody" id="modalbody"></div>
+    <div class="modalbtns">
+      <button class="btn" id="modalcancel">Cancelar</button>
+      <button class="btn solid" id="modalok">Confirmar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ============================================================
+   Workbook — Desenho e Gestão Integrada de Canais de Vendas
+   Dados, estado e renderização (vanilla JS, arquivo único)
+   ============================================================ */
+
+/* ★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★
+   ARQUIVAMENTO NO GOOGLE DRIVE DO PROFESSOR
+   Cole abaixo, entre as aspas, a URL do seu aplicativo do Google Apps
+   Script (termina em /exec). Veja o "Guia_Google_Drive.pdf".
+   Enquanto estiver vazio, o app salva apenas no navegador (localStorage).
+   ★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★ */
+const DRIVE_ENDPOINT = "https://script.google.com/macros/s/AKfycbxxs-v4bJA9zGlLvZni1BPiKjOP9kGzmtSreGQ831ekiNNit6aEl8xsokJ46kaMobqW/exec";
+/* ★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★★ */
+function driveEnabled(){return typeof DRIVE_ENDPOINT==="string" && DRIVE_ENDPOINT.trim().length>0;}
+
+/* Senha-mestra do professor:
+   - Com Google Drive ativo, a senha-mestra é a definida no Apps Script (lado servidor, segura).
+   - A constante abaixo só vale para o modo SEM Drive (apenas neste navegador). Como o arquivo
+     do app pode ser lido pelos alunos, deixe-a VAZIA quando usar o Drive. */
+const PROF_MASTER_LOCAL = "";
+
+/* ---------- Caderno de Empresa, Produto e Persona (8 produtos) ---------- */
+const CASES = [
+  {
+    rotulo:"Produto 1 — Iogurte Natural Integral (Nestlé)",
+    empresa:"Nestlé Brasil Ltda.", setor:"Alimentos e Bebidas", tipoEmpresa:"B2C · Fabricante",
+    produto:"Iogurte Natural Integral", categoria:"Lácteos – Iogurtes", marca:"Nestlé",
+    embalagem:"Copo multicamadas · 170 g",
+    obsProduto:"Consumo alimentar, perecível, refrigerado, com validade limitada, usado em refeições cotidianas. Requer cadeia de distribuição refrigerada e disponibilidade regular nos PDV.",
+    persona:"Maria", funcao:"Responsável pelas compras da casa", tipoCliente:"Consumidor final / Shopper", ctx:"B2C — Mercado de Consumo",
+    descricao:"Mãe de dois filhos em idade escolar, preocupada com a alimentação e a qualidade dos produtos. O iogurte faz parte do café da manhã da família (com frutas, cereais). É a principal responsável pelas compras domésticas, feitas de forma periódica, e mantém estoque dos itens recorrentes. Tem carro para deslocamento e compras.",
+    ctxCompra:"Comprado em compras periódicas, junto com outros itens de alimentação. Consumido no café da manhã e em lanches por toda a família. Decisão por hábito, marca conhecida e facilidade de encontrar nos locais habituais.",
+    expectativas:"Encontrar o produto com facilidade, bem conservado, dentro da validade e com preço compatível. Preocupa-se com qualidade, procedência da marca e disponibilidade contínua, evitando rupturas.",
+    gatilho:"Maria está preparando uma nova compra para sua casa."
+  },
+  {
+    rotulo:"Produto 2 — Smart TV Crystal UHD 4K 75\" (Samsung)",
+    empresa:"Samsung Eletrônica da Amazônia Ltda.", setor:"Eletroeletrônicos de Consumo", tipoEmpresa:"B2C · Fabricante",
+    produto:"Smart TV Crystal UHD 4K 75\"", categoria:"Eletroeletrônicos – Televisores", marca:"Samsung",
+    embalagem:"Caixa de papelão ondulado · ~50 kg embalado · 1.880×1.080×450 mm",
+    obsProduto:"Bem durável, de alto valor unitário, com ciclo de compra esporádico. Requer transporte cuidadoso, logística especializada, serviços agregados (instalação, garantia estendida) e suporte técnico pós-venda.",
+    persona:"Bernardo e Luciana", funcao:"Analista de Sistemas / Profissional de Comunicação", tipoCliente:"Consumidor final / Shopper", ctx:"B2C — Mercado de Consumo",
+    descricao:"Casal jovem sem filhos, trabalho híbrido, com cômodo preparado para home office. Assistem séries em streaming; Bernardo é fã de games de ação e joga online com amigos por longos períodos. O entretenimento doméstico é central na rotina.",
+    ctxCompra:"A TV é o principal equipamento de entretenimento, usada para streaming, jogos e eventualmente trabalho. Decisão envolve pesquisa prévia, comparação de modelos, recursos tecnológicos e custo-benefício. Compra planejada e não recorrente.",
+    expectativas:"Excelente qualidade de imagem, compatível com jogos e streaming, boa experiência e durabilidade. Preocupam-se com confiabilidade da marca, suporte técnico, entrega e instalação, garantias e pós-venda.",
+    gatilho:"Bernardo e Luciana desejam trocar sua televisão."
+  },
+  {
+    rotulo:"Produto 3 — Notebook Inspiron Ultra Fino 2x1 (Dell)",
+    empresa:"Dell Computadores do Brasil Ltda.", setor:"Tecnologia da Informação e Suporte Técnico", tipoEmpresa:"B2C · Fabricante",
+    produto:"Notebook Inspiron Ultra Fino 2x1", categoria:"Tecnologia – Computadores Portáteis", marca:"Dell",
+    embalagem:"Caixa de papelão ondulado reforçado",
+    obsProduto:"Bem durável, de alto valor unitário, forte componente tecnológico. Ferramenta de trabalho: exige confiabilidade, desempenho contínuo, suporte técnico e serviços agregados (garantia estendida, assistência especializada). Distribuição multicanal.",
+    persona:"Guilherme", funcao:"Consultor de Empresas", tipoCliente:"Usuário final / Shopper", ctx:"B2C — Mercado de Consumo",
+    descricao:"Consultor independente focado em melhorias de processos comerciais e treinamento de equipes de vendas. Rotina híbrida e alta mobilidade. Lida com dados, relatórios e apresentações; precisa estar atualizado em tecnologia. Agilidade no processamento é diferencial competitivo.",
+    ctxCompra:"O notebook é a principal ferramenta de trabalho, usado diariamente para análise de dados, apresentações, treinamentos e reuniões. Compra planejada, considerando desempenho, mobilidade, confiabilidade e compatibilidade de software. Decisão estratégica, não recorrente.",
+    expectativas:"Alto desempenho, rapidez, portabilidade e estabilidade. Preocupa-se com durabilidade, suporte técnico, garantia e assistência, pois indisponibilidade impacta diretamente o trabalho.",
+    gatilho:"Guilherme está precisando de um novo notebook."
+  },
+  {
+    rotulo:"Produto 4 — Heineken Lager Beer Long Neck 330ml (Heineken)",
+    empresa:"Heineken Brasil", setor:"Bebidas", tipoEmpresa:"B2C · Fabricante",
+    produto:"Heineken Lager Beer — Long Neck 330 ml", categoria:"Bebidas – Cerveja", marca:"Heineken",
+    embalagem:"Garrafa Long Neck · 330 ml",
+    obsProduto:"Consumo alcoólico, perecível, sensível à temperatura e conservação. Associado a ocasiões sociais e de lazer, com consumo muitas vezes não planejado e forte influência da disponibilidade imediata no PDV.",
+    persona:"Gabriel", funcao:"Profissional da área administrativa (aluno de MBA)", tipoCliente:"Consumidor final / Shopper", ctx:"B2C — Mercado de Consumo",
+    descricao:"Jovem adulto urbano, muito social, promove encontros com amigos no bar ou em casa. Bom churrasqueiro; ao final das aulas do MBA costuma convidar colegas para bate-papo em casa, muitas vezes de última hora, sem estar prevenido com produtos. Acaba de convidar 10 colegas intempestivamente.",
+    ctxCompra:"Cerveja para lazer e confraternização, em bares e em casa. Compra frequentemente não planejada, motivada por encontros de última hora. Disponibilidade imediata e facilidade de acesso ao PDV são determinantes. Costuma complementar a cesta com outros itens.",
+    expectativas:"Encontrar a cerveja de preferência com facilidade, bem refrigerada e em quantidade suficiente. Preocupa-se com falta de estoque em casa e com compras emergenciais; valoriza a facilidade de compra nessas ocasiões.",
+    gatilho:"Gabriel não tem em casa estoque de cervejas ou o que servir."
+  },
+  {
+    rotulo:"Produto 5 — Descompactador de Solo (John Deere)",
+    empresa:"John Deere Brasil Ltda.", setor:"Máquinas e Equipamentos Agrícolas", tipoEmpresa:"B2B Industrial · Fabricante",
+    produto:"Descompactador de Solo", categoria:"Máquinas e Implementos Agrícolas", marca:"John Deere",
+    embalagem:"Equipamento agrícola montado · ~3,0 m de largura · 8 linhas de hastes",
+    obsProduto:"Equipamento de alto valor unitário para preparo e correção do solo, com impacto direto na produtividade. Requer avaliação técnica prévia, compatibilidade com tratores, suporte na operação, manutenção e assistência especializada. Rede de concessionários.",
+    persona:"João Carlos", funcao:"Produtor rural e gestor do empreendimento agrícola", tipoCliente:"Usuário industrial / produtivo", ctx:"B2B Industrial / Insumos",
+    descricao:"Produtor rural de médio porte no interior do MT, foco em produtividade e inovação. Rigoroso na avaliação de equipamentos. Acompanha lançamentos, participa de feiras, segue canais técnicos e mantém relação próxima com concessionários. Não opera as máquinas, mas avalia desempenho, durabilidade e custo-benefício.",
+    ctxCompra:"O descompactador integra o preparo do solo e influencia o rendimento das lavouras. Decisão planejada, esporádica, com análise técnica detalhada e avaliação de compatibilidade com a frota. Operação por operadores da fazenda, sob orientação técnica.",
+    expectativas:"Equipamento robusto, eficiente e compatível, que melhore o solo e a produtividade. Preocupa-se com confiabilidade do fornecedor, assistência técnica, reposição de peças, pós-venda e condições de financiamento, pois falhas comprometem o calendário agrícola.",
+    gatilho:"João Carlos está avaliando substituir um descompactador por um modelo mais moderno, com maior precisão e economia."
+  },
+  {
+    rotulo:"Produto 6 — Motor Elétrico Industrial (WEG)",
+    empresa:"WEG Equipamentos Elétricos S.A.", setor:"Equipamentos Elétricos e Automação Industrial", tipoEmpresa:"B2B Industrial · Fabricante",
+    produto:"Motor Elétrico Industrial", categoria:"Equipamentos Elétricos Industriais", marca:"WEG",
+    embalagem:"Caixa de madeira reforçada · motor trifásico, potência média, uso industrial contínuo",
+    obsProduto:"Equipamento crítico para máquinas e linhas produtivas, com alto impacto operacional em caso de falha. Exige especificação técnica correta, compatibilidade com o sistema, instalação adequada, suporte especializado e disponibilidade de reposição. Canais diretos + rede de distribuidores e integradores.",
+    persona:"Ricardo Moretti", funcao:"Gerente de Engenharia e Manutenção", tipoCliente:"Usuário industrial / produtivo", ctx:"B2B Industrial / Insumos",
+    descricao:"Gerente de engenharia e manutenção de indústria de médio/grande porte, responsável pela disponibilidade operacional e confiabilidade das linhas. Formação técnica sólida; trabalha com produção, compras e finanças. Acompanha indicadores de eficiência, custos de manutenção e paradas não programadas.",
+    ctxCompra:"Motores usados continuamente nas linhas produtivas. Compra planejada (modernização/expansão) ou emergencial (falha em operação). Em ambos os casos, tempo de resposta do fornecedor e especificação técnica correta são críticos.",
+    expectativas:"Motores confiáveis, eficientes e compatíveis, que minimizem risco de parada. Preocupa-se com prazo de entrega, peças de reposição, qualidade do suporte e rapidez da assistência, pois indisponibilidade afeta custos e prazos.",
+    gatilho:"Ricardo está avaliando substituir motores críticos de uma linha para reduzir risco de falhas e aumentar a confiabilidade."
+  },
+  {
+    rotulo:"Produto 7 — Cimento Portland 50 kg (Votorantim)",
+    empresa:"Votorantim Cimentos", setor:"Materiais de Construção", tipoEmpresa:"B2B · Fabricante",
+    produto:"Cimento Portland (ensacado 50 kg)", categoria:"Materiais de Construção – Cimento", marca:"Votorantim",
+    embalagem:"Saco ensacado · 50 kg",
+    obsProduto:"Uso intensivo em obras, alto volume de consumo, baixo valor unitário relativo e forte impacto logístico. Sensível a atrasos: a indisponibilidade pode paralisar obras e elevar custos.",
+    persona:"Marcelo Azevedo", funcao:"Comprador / Gerente de Suprimentos", tipoCliente:"Cliente empresarial", ctx:"B2B Comercial",
+    descricao:"Comprador/gerente de suprimentos de construtora de médio porte com múltiplos canteiros simultâneos. Negocia com fornecedores, planeja compras e controla custos de insumos. Trabalha com engenheiros e gestores de projeto, alinhando cronogramas de entrega ao ritmo das obras.",
+    ctxCompra:"Cimento usado diariamente nos canteiros, em grandes volumes. Compras recorrentes e planejadas pelo cronograma, com ajustes emergenciais. Regularidade no fornecimento e capacidade de atender volumes elevados são críticas.",
+    expectativas:"Fornecedores com entrega contínua e pontual, condições competitivas e previsibilidade logística. Preocupa-se com atrasos, rupturas e variações de preço, que afetam custo e prazo das obras.",
+    gatilho:"Marcelo está revisando os fornecedores de cimento para atender a um novo conjunto de obras em execução."
+  },
+  {
+    rotulo:"Produto 8 — Caldo Concentrado Profissional 1 kg (Unilever Food Solutions)",
+    empresa:"Unilever Food Solutions Brasil", setor:"Alimentos e Soluções para Foodservice", tipoEmpresa:"B2B · Fabricante",
+    produto:"Caldo Concentrado Profissional (1 kg)", categoria:"Insumos Alimentares – Foodservice", marca:"Knorr Professional",
+    embalagem:"Embalagem plástica profissional · 1 kg",
+    obsProduto:"Uso profissional em cozinhas comerciais, base para receitas em grande escala. Consumo recorrente, impacto direto no sabor padronizado e na eficiência da cozinha. Sensível à regularidade de fornecimento e à consistência de qualidade. Distribuidores especializados, atacado e força de vendas dedicada.",
+    persona:"André Martins", funcao:"Chef Executivo e Gestor de Cozinha", tipoCliente:"Cliente empresarial", ctx:"B2B Comercial",
+    descricao:"Chef executivo de restaurante de médio porte; cria e supervisiona o cardápio, gerencia a equipe, controla custos e garante padronização dos pratos. Trabalha sob pressão diária com fluxo constante de pedidos. Valoriza fornecedores confiáveis e consistentes que facilitem a rotina.",
+    ctxCompra:"Caldo usado diariamente como base de preparações. Consumo recorrente e previsível, integrado ao planejamento de compras, com entregas frequentes para evitar rupturas.",
+    expectativas:"Padronização de sabor, bom rendimento e facilidade de uso. Preocupa-se com falta de estoque, variação de qualidade entre lotes e atrasos, que afetam a experiência do cliente e a reputação do restaurante.",
+    gatilho:"André está avaliando fornecedores de insumos alimentares para garantir estabilidade no abastecimento e padronização do cardápio."
+  }
+];
+
+/* ---------- Tarefas distributivas por fluxo (Exercício 1) ---------- */
+const TASKS_BY_FLUX = {
+  f_possuir:["Posse Física","Propriedade"],
+  f_promover:["Informação para Vendas","Comunicação de Vendas"],
+  f_vender:["Política de Vendas","Pedido","Risco Operacional","Pós-Venda"],
+  f_entregar:["Transporte","Operação Logística"],
+  f_financiar:["Financiamento","Risco Financeiro","Cobrança"]
+};
+
+/* ---------- Exercício 4: 41 variáveis (5 grupos) ---------- */
+/* dir = pólo coluna 1 (favorece canal DIRETO) ; ind = pólo coluna 3 (favorece canal INDIRETO) */
+const VARGROUPS = [
+  {key:"prod", nome:"Variáveis do Produto", n:8, vars:[
+    {id:"p1", nome:"Tamanho do produto (uma unidade)", exp:"Impacta custos logísticos: maior volume, maior custo; recomenda-se menor número de movimentações.", dir:"Grande — volume alto dificulta a movimentação física pelo usuário", ind:"Pequeno — volume baixo, sem dificuldade de movimentação"},
+    {id:"p2", nome:"Peso do produto (uma unidade)", exp:"Impacta custos logísticos: maior peso, maior custo; recomenda-se menor número de movimentações.", dir:"Alto — peso dificulta a movimentação pelo usuário", ind:"Baixo — sem dificuldade de movimentação"},
+    {id:"p3", nome:"Perecibilidade", exp:"Impacta a velocidade com que o produto deve chegar ao usuário final.", dir:"Alta — vida útil de até 30 dias", ind:"Baixa — vida útil maior que 180 dias"},
+    {id:"p4", nome:"Grau de padronização", exp:"Impacta a interpretação das necessidades do usuário nas especificações do produto.", dir:"Não padronizado — produzido conforme características definidas pelo consumidor", ind:"Padronizado — o consumidor compra o produto como ele é"},
+    {id:"p5", nome:"Produto (política de produção)", exp:"Impacta o momento da produção, a existência de estoque e a rapidez de entrega.", dir:"Contra pedido", ind:"Para estoque"},
+    {id:"p6", nome:"Estágio no ciclo de vida", exp:"Impacta o conhecer os atributos e saber usar o produto (maturidade da compra).", dir:"Novo — produto totalmente novo", ind:"Estabelecido — produto na fase da maturidade"},
+    {id:"p7", nome:"Necessidade de instalação ou suporte", exp:"Impacta a maturidade da compra e a capacidade técnica de avaliar e usar o produto.", dir:"Alta — requer cuidados especiais de instalação e acompanhamento técnico", ind:"Baixa — não requer cuidados especiais"},
+    {id:"p8", nome:"Preço unitário", exp:"Impacta a capacidade de custear vender, entregar e financiar o produto.", dir:"Alto — o preço cobre os custos de vender/entregar direto ao consumidor com lucro", ind:"Baixo — o preço não cobre os custos de venda direta"}
+  ]},
+  {key:"merc", nome:"Variáveis de Mercado", n:6, vars:[
+    {id:"m1", nome:"Área geográfica (tamanho)", exp:"Impacta o custo para atender a área: quanto mais dispersa, maior o custo.", dir:"Concentrada — consumo altamente concentrado", ind:"Dispersa — consumo altamente disperso"},
+    {id:"m2", nome:"Volume do mercado", exp:"Impacta o custo para atender: maior tamanho, maior esforço (≠ densidade).", dir:"Pequeno — volume de consumo muito baixo", ind:"Grande — volume de consumo muito grande"},
+    {id:"m3", nome:"Dispersão do mercado (densidade)", exp:"Maior densidade, mais usuários por área, menor custo por usuário.", dir:"Alta — muito consumo por área", ind:"Baixa — pouco consumo por área"},
+    {id:"m4", nome:"Número de clientes", exp:"Impacta o custo para atender: mais clientes, maior custo (≠ densidade).", dir:"Poucos — poucos consumidores por área", ind:"Muitos — muitos consumidores por área"},
+    {id:"m5", nome:"Frequência de compra", exp:"Regularidade com que o mercado compra a categoria/produto.", dir:"Baixa — compras espaçadas, maior envolvimento do fabricante", ind:"Alta — reposições constantes, proximidade e baixo custo por atendimento"},
+    {id:"m6", nome:"Intensidade competitiva", exp:"Grau de concorrência (nº de competidores e agressividade).", dir:"Baixa — controle da proposta de valor e relação direta", ind:"Alta — ampla cobertura e presença em múltiplos pontos"}
+  ]},
+  {key:"comp", nome:"Comportamento de Compra (Persona)", n:11, vars:[
+    {id:"c1", nome:"Tamanho do pedido", exp:"Impacta a capacidade de atender diretamente o pedido do usuário final.", dir:"Grande — grande volume por vez de compra", ind:"Pequeno — pequeno volume por vez de compra"},
+    {id:"c2", nome:"Frequência de compra", exp:"Impacta o custo para atender (política, estocagem, capacidade financeira).", dir:"Baixa — compra raramente", ind:"Alta — faz compras semanais"},
+    {id:"c3", nome:"Compra planejada × emergencial", exp:"Define se a decisão é antecipada ou por necessidade imediata.", dir:"Planejada — permite argumentação, comparação e venda consultiva", ind:"Emergencial — exige proximidade, disponibilidade e conveniência"},
+    {id:"c4", nome:"Risco percebido", exp:"Alto significado de compra exige argumentação sólida e suportada.", dir:"Alto — compra refletida, avalia oferta, preço e benefício emocional", ind:"Baixo — compra por impulso"},
+    {id:"c5", nome:"Necessidade de informação", exp:"Nível de informação técnica/comparativa exigida para decidir.", dir:"Alta — exige argumentação técnica, demonstração e apoio especializado", ind:"Baixa — decisão simples e padronizada"},
+    {id:"c6", nome:"Participantes da decisão de compra", exp:"Impacta o custo da visita (tempo e nº de pessoas a convencer).", dir:"Muitos — avaliador, decisor, comprador e usuário", ind:"Poucos — só uma pessoa decide"},
+    {id:"c7", nome:"Necessidade de negociação", exp:"Impacta o preparo do vendedor, o tempo e o custo de cada visita.", dir:"Necessária — negocia cada item da oferta", ind:"Não necessária — não sente necessidade de negociar"},
+    {id:"c8", nome:"Autoridade do buyer", exp:"Nível de autonomia do comprador para decidir sozinho.", dir:"Baixa autoridade — exige múltiplos contatos e venda estruturada", ind:"Alta autoridade — decide rapidamente no ponto de compra"},
+    {id:"c9", nome:"Ciclo do pedido (lead time)", exp:"Tempo entre colocar o pedido e receber a mercadoria.", dir:"Longo — ciclo de pedido muito longo", ind:"Curto — comprou, levou"},
+    {id:"c10", nome:"Expedição", exp:"Impacta a disponibilidade do produto ao usuário final.", dir:"Retardada — espera disponibilidade de estoque para entregar", ind:"Imediata — expedição imediata a partir do ponto de compra"},
+    {id:"c11", nome:"Preferência do cliente", exp:"Impacta o serviço ao cliente (fabricante × revendedor local).", dir:"Compra direta — exige a presença do fabricante", ind:"Revendedor local — não exige a presença do fabricante"}
+  ]},
+  {key:"venda", nome:"Variáveis do Processo de Venda", n:8, vars:[
+    {id:"v1", nome:"Distância do local de compra", exp:"Impacta disponibilidade, custo de atendimento e rapidez.", dir:"Pode ser longe — não se importa em cobrir distâncias", ind:"Deve ser perto — deseja mínima locomoção"},
+    {id:"v2", nome:"Instalações para a venda (final)", exp:"Impacta a ambiência onde o produto é vendido/entregue.", dir:"Especiais — local especialmente preparado para comercialização", ind:"Rotineiras — local não é importante"},
+    {id:"v3", nome:"Especialização da força de vendas", exp:"Impacta o preparo, a especialização e o custo da força de vendas.", dir:"Alta — equipe especializada no produto e no usuário", ind:"Baixa — nenhuma especialização requerida"},
+    {id:"v4", nome:"Ciclo de venda", exp:"Tempo entre o primeiro contato comercial e o fechamento.", dir:"Longo — exige acompanhamento, negociação e gestão do relacionamento", ind:"Curto — decisão rápida, pouco envolvimento comercial"},
+    {id:"v5", nome:"Tecnologia de apoio a vendas", exp:"Necessidade de demonstração, cálculos, desenhos técnicos etc.", dir:"Alta — venda complexa, requer alta tecnologia de apoio", ind:"Baixa — venda simples, sem tecnologia de apoio"},
+    {id:"v6", nome:"Estratégia de relacionamento", exp:"Venda por preço/disponibilidade × diagnóstico/solução.", dir:"Consultiva — exige preparo técnico e envolvimento do fabricante", ind:"Transacional — foco em preço, conveniência e rapidez"},
+    {id:"v7", nome:"Grau de customização da oferta", exp:"Nível de adaptação de produto/serviço/condição por cliente.", dir:"Alta — difícil padronizar o atendimento", ind:"Baixa — facilita escala e replicação"},
+    {id:"v8", nome:"Pós-vendas (serviços)", exp:"Necessidade de serviço de pós-venda e seu custo.", dir:"Alto — acompanhamento meticuloso de pós-venda e início de uso", ind:"Baixo — sem atividade de pós-venda esperada"}
+  ]},
+  {key:"emp", nome:"Variáveis da Empresa", n:8, vars:[
+    {id:"e1", nome:"Recursos financeiros", exp:"Capacidade de assumir um processo direto ao usuário final.", dir:"Alta — capital suficiente para financiar venda e entrega diretas", ind:"Baixa — sem capital suficiente para venda/entrega diretas"},
+    {id:"e2", nome:"Capacidade logística", exp:"Capacidade de armazenar, separar, entregar e gerir estoques.", dir:"Tem — estrutura logística robusta para atender diretamente", ind:"Não tem — delega a função a intermediários"},
+    {id:"e3", nome:"Força de vendas disponível", exp:"Disponibilidade e escala da equipe comercial própria.", dir:"Existe — força de vendas própria suficiente e capacitada", ind:"Não existe — sem equipe própria para cobrir o mercado"},
+    {id:"e4", nome:"Experiência gerencial", exp:"Capacidade de administrar vender, entregar e financiar.", dir:"Alta — empresa estabelecida, corpo gerencial experiente", ind:"Baixa — empresa nova, corpo gerencial pouco experiente"},
+    {id:"e5", nome:"Maturidade na gestão dos canais", exp:"Experiência em estruturar, gerir e ajustar canais.", dir:"Alta — histórico de gestão direta", ind:"Baixa — prefere delegar a intermediários experientes"},
+    {id:"e6", nome:"Capacidade de governança", exp:"Capacidade de coordenar, controlar e alinhar participantes.", dir:"Possui — monitora e coordena diretamente os fluxos", ind:"Não possui — aceita menor controle"},
+    {id:"e7", nome:"Desejo de controle", exp:"Política da empresa e posicionamento no mercado.", dir:"Alto — deseja controlar os movimentos do produto e obter informação de uso", ind:"Baixo — sem interesse em controlar os movimentos do produto"},
+    {id:"e8", nome:"Capacidade de reação", exp:"Agilidade para responder a mudanças e imprevistos.", dir:"Alta — reage rapidamente a mudanças de mercado", ind:"Baixa — dificuldade de reagir a mudanças"}
+  ]}
+];
+const TOTAL_VARS = VARGROUPS.reduce((s,g)=>s+g.vars.length,0); // 41
+
+/* cores por grupo de variáveis (Ex.4) — repetidas no painel de pontuação */
+const GROUP_COLORS = {
+  prod:{c:"#0e5c5b", soft:"#e4efee"},   // Produto — teal
+  merc:{c:"#c4711f", soft:"#f6ebdc"},   // Mercado — ocre
+  comp:{c:"#8a3b4c", soft:"#f3e3e7"},   // Comportamento de compra — vinho
+  venda:{c:"#2d5a8a", soft:"#e2eaf3"},  // Processo de venda — azul
+  emp:{c:"#4a7c3f", soft:"#e6efe1"}     // Empresa — verde
+};
+
+/* ---------- Exercício 2: 6 serviços de distribuição (sem parênteses) ---------- */
+const SERVICOS = [
+  {id:"s1", nome:"Fracionamento / Volume", sub:"Tamanho do lote comprado por vez",
+   niveis:["Pequeno","Médio","Grande"],
+   q_evid:"Evidência no comportamento do persona — por que ele não compra no lote econômico de produção?",
+   q_canal:"O que o canal precisa executar na prática — estoques, pontos de entrega, embalagens, pronta-disponibilidade",
+   q_impl:"Implicação gerencial inevitável — pressão sobre o Fluxo Possuir, custo unitário maior, complexidade operacional"},
+  {id:"s2", nome:"Conveniência espacial / Distância", sub:"Onde comprar / de onde receber",
+   niveis:["Muito próximo","Distância moderada","Pode estar distante"],
+   q_evid:"Evidência no comportamento do persona — por que exige esta distância para comprar e receber?",
+   q_canal:"O que o canal precisa executar na prática — capilaridade, descentralização de estoques, intermediários, logística",
+   q_impl:"Implicação gerencial inevitável — pressão sobre Fluxo Possuir e Entregar; conveniência ≠ baixo custo"},
+  {id:"s3", nome:"Tempo de espera / Entrega", sub:"Lead time esperado",
+   niveis:["Muito curto","Moderado","Pode ser longo"],
+   q_evid:"Evidência no comportamento do persona — por que exige este tempo para comprar e receber?",
+   q_canal:"O que o canal precisa executar na prática — estoque de segurança, SLA, rapidez logística, previsibilidade",
+   q_impl:"Implicação gerencial inevitável — pressão sobre Fluxos Entregar, Possuir e Vender; risco operacional"},
+  {id:"s4", nome:"Sortimento e Variedade", sub:"O que se compra junto, na mesma ocasião",
+   niveis:["Produto específico","Linha limitada","Solução completa / mix amplo"],
+   q_evid:"Evidência no comportamento do persona — compra apenas o produto ou soluções combinadas?",
+   q_canal:"O que o canal precisa executar na prática — gestão de mix, integração de fornecedores, informação no PDV",
+   q_impl:"Implicação gerencial inevitável — estoques complexos, risco de obsolescência, pressão sobre Fluxo Promover"},
+  {id:"s5", nome:"Atendimento ao Cliente", sub:"Antes, durante e após a compra",
+   niveis:["Básico","Consultivo","Técnico / intensivo"],
+   q_evid:"Evidência no comportamento do persona — complexidade do produto, risco percebido, valor da transação",
+   q_canal:"O que o canal precisa executar na prática — pré-venda, negociação, suporte, pós-venda",
+   q_impl:"Implicação gerencial inevitável — pressão sobre Fluxos Promover e Vender; custo como proteção de valor"},
+  {id:"s6", nome:"Fornecimento de Informações", sub:"Durante compra, entrega e uso",
+   niveis:["Básico","Detalhado","Técnico / crítico"],
+   q_evid:"Evidência no comportamento do persona — risco de erro, uso inadequado, impacto da decisão",
+   q_canal:"O que o canal precisa executar na prática — material técnico, treinamento, vendedores especializados, suporte contínuo",
+   q_impl:"Implicação gerencial inevitável — centralidade do Fluxo Promover; maior peso em B2B e mercados técnicos"}
+];
+
+/* ---------- Exercício 3: trade-offs com opções e sacrifício automático ---------- */
+/* prio: lista de opções (escolha) ; sacr: sacrifício correspondente a cada opção, na mesma ordem */
+const TRADEOFFS = [
+  {id:"t1", nome:"Nível de serviço × Custo",
+   prio:["Maior Nível de Serviço","Menor Nível de Serviço"],
+   sacr:["Menor Custo Total","Maior Custo Total"]},
+  {id:"t2", nome:"Nível de serviço × Risco",
+   prio:["Maior Nível de Serviço","Menor Nível de Serviço"],
+   sacr:["Menor exposição a risco","Maior exposição a risco"]},
+  {id:"t3", nome:"Controle × Cobertura",
+   prio:["Maior controle do canal","Menor controle do canal"],
+   sacr:["Maior cobertura de mercado","Menor cobertura de mercado"]},
+  {id:"t4", nome:"Eficiência × Flexibilidade",
+   prio:["Eficiência operacional","Baixa eficiência operacional"],
+   sacr:["Flexibilidade de adaptação","Baixa flexibilidade de adaptação"]},
+  {id:"t5", nome:"Centralização × Descentralização",
+   prio:["Centralização das decisões","Descentralização das decisões"],
+   sacr:["Autonomia local","Autonomia Centralizada"]}
+];
+
+/* ---------- Exercício 1: fluxos distributivos ---------- */
+const FLUXOS = [
+  {id:"f_possuir", nome:"Possuir", desc:"Posse física e propriedade — controlar material e juridicamente o produto (o \"estoque\" do canal)."},
+  {id:"f_promover", nome:"Promover", desc:"Informação para vendas e comunicação de vendas — avaliar mercado e criar valor comercial."},
+  {id:"f_vender", nome:"Vender", desc:"Política de vendas, pedido, risco operacional e pós-venda — sustentar valor e aceitar termos."},
+  {id:"f_entregar", nome:"Entregar", desc:"Transporte e operação logística — disponibilidade física no tempo e local acordados."},
+  {id:"f_financiar", nome:"Financiar", desc:"Financiamento, risco financeiro e cobrança — viabilizar a transação e administrar riscos."}
+];
+
+/* lista plana de tarefas distributivas (fluxo + tarefa) p/ Exercício 1 */
+const TASKLIST=[];
+FLUXOS.forEach(f=>{(TASKS_BY_FLUX[f.id]||[]).forEach((t,ti)=>{
+  TASKLIST.push({key:f.id+':'+ti, fluxId:f.id, fluxNome:f.nome, tarefa:t});
+});});
+const STORAGE_PREFIX = "dgicv::";   // prefixo das chaves por grupo
+let state = blankState();
+let activeSection = "ident";
+let session = null;  // {key, password, openedDate}
+
+function blankState(){
+  return {
+    openedDate:"",            // AAAAMMDD — data de abertura (congela)
+    ident:{mba:"Gestão Comercial", turma:"", cidades:"", grupo:"", members:[{n:"",t:""},{n:"",t:""},{n:"",t:""},{n:"",t:""},{n:"",t:""},{n:"",t:""}]},
+    caseIndex:"", empresa:"", produto:"", persona:"", ctx:"", gatilho:"",
+    ex1:{},                   // {taskKey:{signif,crit,just}}
+    ex1aloc:{},               // {taskKey:{critica,exec,obs}}
+    ex2:{},                   // {servId:{nivel,evid,canal,impl}}
+    ex2sint:{naofalha:"",maiorcusto:"",conflito:""},
+    ex3:{},                   // {tradeId:{prioIdx,just}}
+    ex3coer:{q1:"",q2:"",q3:""},
+    ex4:{},                   // {varId: 1|2|3}
+    ex4concl:{tendencia:"",decisao:""},
+    ex5:{origem:"",cliente:"",niveis:"",tipos:"",caminhos:"",diagrama:"",
+         b1a:"",b1b:"",b2a:"",b2b:"",b3a:"",b3b:"",b4a:"",b4b:"",b5a:"",b5b:""},
+    ex6:{rows:[]},            // [{tarefa,resp,gov,just}]
+    ex7com:{rows:[]},         // intermediários comerciais [{tipo,criterio,risco}]
+    ex7fac:{rows:[]},         // agentes facilitadores
+    ex8:{rows:[]},            // [{sit,impacto,ajuste}]
+    coment:{texto:"",nota:""} // comentários do professor
+  };
+}
+
+/* ---------- identificadores / chave de grupo ---------- */
+function slug(s){return (s||"").toString().trim().normalize('NFD').replace(/[\u0300-\u036f]/g,'')
+  .replace(/[^a-zA-Z0-9]+/g,'-').replace(/^-+|-+$/g,'').toLowerCase()||"-";}
+function groupKey(mba,turma,cidade,grupo){
+  return STORAGE_PREFIX+[slug(mba),slug(turma),slug(cidade),slug(grupo)].join('::');
+}
+function todayStamp(){const d=new Date();return ''+d.getFullYear()+String(d.getMonth()+1).padStart(2,'0')+String(d.getDate()).padStart(2,'0');}
+function archiveId(){
+  const i=state.ident;
+  const date=state.openedDate||todayStamp();
+  // AAAAMMDD_MBA_Turma_Cidade_Grupo
+  return [date, slug(i.mba), slug(i.turma), slug(i.cidades), 'G'+slug(i.grupo)].join('_');
+}
+
+/* ---------- persistência (por grupo + senha) ---------- */
+let saveTimer=null;
+function save(){
+  if(!session) return;
+  try{
+    const rec={password:session.password, openedDate:state.openedDate, savedAt:new Date().toISOString(), state:state};
+    localStorage.setItem(session.key, JSON.stringify(rec));
+    flagSaved("✓ salvo automaticamente");
+  }catch(e){ flagSaved("⚠ não foi possível salvar neste navegador"); }
+  updateProgress();
+  refreshArchiveId();
+  scheduleDriveSave();
+}
+function manualSave(){ save(); if(driveEnabled())driveSaveNow(); flagSaved("✓ salvo agora"); toast(driveEnabled()?"Salvo no Google Drive":"Progresso salvo neste navegador"); }
+function flagSaved(msg){
+  const f=document.getElementById('savedflag');
+  if(f){f.textContent=msg;clearTimeout(saveTimer);saveTimer=setTimeout(()=>{f.textContent="";},2600);}
+}
+function refreshArchiveId(){const el=document.getElementById('archiveid');if(el&&session)el.textContent=archiveId();}
+
+/* ---------- Google Drive (via Apps Script) ---------- */
+let driveTimer=null;
+function driveStatus(msg){
+  const el=document.getElementById('drivestat');
+  if(el)el.querySelector('span').textContent=msg;
+}
+function jsonp(url,cb){
+  const name='__dgicv_cb_'+Math.random().toString(36).slice(2);
+  const s=document.createElement('script');
+  let done=false;
+  window[name]=function(data){done=true;try{cb(data);}finally{delete window[name];s.remove();}};
+  s.onerror=function(){if(!done){cb({ok:false,error:'falha de rede ao acessar o Google Drive'});delete window[name];s.remove();}};
+  s.src=url+(url.indexOf('?')<0?'?':'&')+'callback='+name;
+  document.head.appendChild(s);
+  setTimeout(()=>{if(!done){try{delete window[name];s.remove();}catch(e){}cb({ok:false,error:'tempo esgotado ao acessar o Google Drive'});}},15000);
+}
+function scheduleDriveSave(){
+  if(!driveEnabled()||!session)return;
+  clearTimeout(driveTimer);
+  driveTimer=setTimeout(driveSaveNow,3500);
+}
+function driveSaveNow(){
+  if(!driveEnabled()||!session)return;
+  driveStatus('salvando no Drive…');
+  const body=JSON.stringify({action:'save',key:session.key,senha:session.password,archiveId:archiveId(),state:state});
+  fetch(DRIVE_ENDPOINT,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:body})
+    .then(()=>{driveStatus('salvo no Drive ✓');})
+    .catch(()=>{driveStatus('Drive: salvo localmente, sincroniza depois');});
+}
+function driveLoad(key,senha,cb){
+  const u=DRIVE_ENDPOINT+'?action=load&key='+encodeURIComponent(key)+'&senha='+encodeURIComponent(senha);
+  jsonp(u,cb);
+}
+
+/* ---------- modal de confirmação ---------- */
+function confirmModal(opts){
+  const ov=document.getElementById('modalov');
+  document.getElementById('modaltitle').textContent=opts.title||'Confirmar';
+  document.getElementById('modalbody').innerHTML=opts.body||'';
+  const ok=document.getElementById('modalok'), cancel=document.getElementById('modalcancel');
+  ok.textContent=opts.okLabel||'Confirmar';
+  ok.className='btn solid'+(opts.danger?' danger':'');
+  cancel.textContent=opts.cancelLabel||'Cancelar';
+  function close(){ov.classList.remove('show');ok.onclick=null;cancel.onclick=null;ov.onclick=null;}
+  ok.onclick=()=>{close();if(opts.onOk)opts.onOk();};
+  cancel.onclick=close;
+  ov.onclick=(e)=>{if(e.target===ov)close();};
+  ov.classList.add('show');
+}
+
+/* ============================================================
+   HELPERS de binding
+   ============================================================ */
+function esc(s){return (s||"").replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');}
+function getPath(obj,path){return path.split('.').reduce((o,k)=>o&&o[k],obj);}
+function setPath(obj,path,val){const ks=path.split('.');let o=obj;for(let i=0;i<ks.length-1;i++){o=o[ks[i]];}o[ks[ks.length-1]]=val;}
+
+/* textarea/input ligados ao state via data-bind */
+function bindInputs(root){
+  root.querySelectorAll('[data-bind]').forEach(el=>{
+    const p=el.getAttribute('data-bind');
+    const cur=getPath(state,p);
+    if(el.type==='text'||el.tagName==='TEXTAREA'){ el.value=cur||""; }
+    else if(el.tagName==='SELECT'){ el.value=cur||""; }
+    el.addEventListener('input',()=>{ setPath(state,p,el.value); save(); });
+    el.addEventListener('change',()=>{ setPath(state,p,el.value); save(); });
+  });
+}
+function ta(path,ph){return `<textarea data-bind="${path}" placeholder="${esc(ph||'')}"></textarea>`;}
+function tx(path,ph){return `<input type="text" data-bind="${path}" placeholder="${esc(ph||'')}">`;}
+
+/* ============================================================
+   NAVEGAÇÃO
+   ============================================================ */
+const SECTIONS=[
+  {id:"ident", num:"·", titulo:"Identificação", bloco:"Grupo · Empresa · Persona"},
+  {id:"ex1", num:"1", titulo:"Tarefas Distributivas", bloco:"Fundamentos do canal como sistema de tarefas"},
+  {id:"ex2", num:"2", titulo:"Serviços Exigidos", bloco:"Valor para o mercado (persona)"},
+  {id:"ex3", num:"3", titulo:"Trade-offs", bloco:"Identificação e priorização"},
+  {id:"ex4", num:"4", titulo:"Variáveis do Canal", bloco:"Da estrutura à viabilidade"},
+  {id:"ex5", num:"5", titulo:"Estrutura do Canal", bloco:"Desenho da estrutura final"},
+  {id:"ex6", num:"6", titulo:"Alocação & Governança", bloco:"Quem faz o quê"},
+  {id:"ex7", num:"7", titulo:"Intermediários", bloco:"Avaliação de intermediários"},
+  {id:"ex8", num:"8", titulo:"Gestão no Tempo", bloco:"Evolução e conflitos"}
+];
+
+function renderNav(){
+  const ul=document.getElementById('navlist');
+  ul.innerHTML="";
+  const head=document.createElement('div');head.className='navhead';head.textContent='Roteiro';ul.appendChild(head);
+  SECTIONS.forEach(s=>{
+    const li=document.createElement('li');
+    const pct=sectionProgress(s.id);
+    const done=pct>=100;
+    li.innerHTML=`<button class="${s.id===activeSection?'active':''} ${done?'done':''}" data-go="${s.id}">
+      <span class="dot">${done?'✓':s.num}</span><span>${s.titulo}</span></button>`;
+    ul.appendChild(li);
+  });
+  ul.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.go)));
+}
+function go(id){
+  activeSection=id;
+  document.querySelectorAll('.section').forEach(s=>s.classList.toggle('show', s.id==='sec-'+id));
+  renderNav();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ============================================================
+   PROGRESSO (heurístico, por seção)
+   ============================================================ */
+function filled(v){return v!==undefined&&v!==null&&String(v).trim()!=="";}
+function sectionProgress(id){
+  switch(id){
+    case "ident":{let f=0,t=4;[state.empresa,state.produto,state.persona,state.ctx].forEach(v=>{if(filled(v))f++;});return Math.round(f/t*100);}
+    case "ex1":{let f=0;TASKLIST.forEach(t=>{const o=state.ex1[t.key]||{};if(filled(o.signif)||filled(o.crit))f++;});return Math.round(f/TASKLIST.length*100);}
+    case "ex2":{let f=0;SERVICOS.forEach(s=>{const o=state.ex2[s.id]||{};if(filled(o.nivel))f++;});return Math.round(f/SERVICOS.length*100);}
+    case "ex3":{let f=0;TRADEOFFS.forEach(t=>{const o=state.ex3[t.id]||{};if(o.prioIdx===0||o.prioIdx===1)f++;});return Math.round(f/TRADEOFFS.length*100);}
+    case "ex4":{const n=Object.values(state.ex4).filter(v=>v).length;return Math.round(n/TOTAL_VARS*100);}
+    case "ex5":{const x=state.ex5;let f=0,t=5;[x.origem,x.cliente,x.niveis,x.tipos,x.caminhos].forEach(v=>{if(filled(v))f++;});return Math.round(f/t*100);}
+    case "ex6":{const r=state.ex6.rows.filter(x=>filled(x.tarefa));return r.length>=3?100:Math.round(r.length/3*100);}
+    case "ex7":{const a=state.ex7com.rows.filter(x=>filled(x.tipo)).length;const b=state.ex7fac.rows.filter(x=>filled(x.tipo)).length;return (a>0&&b>0)?100:Math.round(((a>0?1:0)+(b>0?1:0))/2*100);}
+    case "ex8":{const r=state.ex8.rows.filter(x=>filled(x.sit));return r.length>=3?100:Math.round(r.length/3*100);}
+  }
+  return 0;
+}
+function updateProgress(){
+  let sum=0;SECTIONS.forEach(s=>sum+=sectionProgress(s.id));
+  const pct=Math.round(sum/SECTIONS.length);
+  const bar=document.getElementById('globalprog');const txt=document.getElementById('globalprogtxt');
+  if(bar)bar.style.width=pct+'%';if(txt)txt.textContent=pct+'% concluído';
+  // atualiza ✓ na nav sem re-render completo
+  document.querySelectorAll('[data-go]').forEach(b=>{
+    const id=b.dataset.go;const done=sectionProgress(id)>=100;
+    b.classList.toggle('done',done);
+    const dot=b.querySelector('.dot');const s=SECTIONS.find(x=>x.id===id);
+    if(dot)dot.textContent=done?'✓':s.num;
+  });
+}
+
+/* ============================================================
+   CONTEXTO (barra empresa/produto/persona em todos os exercícios)
+   ============================================================ */
+function ctxbar(){
+  if(!filled(state.empresa)) return `<div class="ctxbar"><span class="warn">⚠ Selecione Empresa, Produto e Persona na aba <b>Identificação</b> antes de prosseguir.</span></div>`;
+  return `<div class="ctxbar"><span>🏢 <b>${esc(state.empresa)}</b></span><span>📦 ${esc(state.produto)}</span><span>👤 ${esc(state.persona)}</span><span class="pill">${esc(state.ctx)}</span></div>`;
+}
+function refreshCtxBars(){document.querySelectorAll('[data-ctx]').forEach(el=>el.outerHTML=ctxbar().replace('class="ctxbar"','class="ctxbar" data-ctx'));}
+
+/* ============================================================
+   RENDER PRINCIPAL — monta todas as seções
+   ============================================================ */
+function renderAll(){
+  const main=document.getElementById('main');
+  main.innerHTML =
+    secIdent()+secEx1()+secEx2()+secEx3()+secEx4()+secEx5()+secEx6()+secEx7()+secEx8();
+  bindInputs(main);
+  attachIdent();attachEx1();attachEx2();attachEx3();attachEx4();attachEx6();attachEx7();attachEx8();
+  injectSecNav();
+  go(activeSection);
+  updateProgress();
+  growAll();
+}
+/* botões "anterior / próximo" no rodapé de cada seção */
+function injectSecNav(){
+  SECTIONS.forEach((s,i)=>{
+    const sec=document.getElementById('sec-'+s.id);if(!sec)return;
+    const prev=SECTIONS[i-1], next=SECTIONS[i+1];
+    const nav=document.createElement('div');nav.className='secnav print-hide';
+    nav.innerHTML=
+      (prev?`<button onclick="go('${prev.id}')">← ${prev.id==='ident'?'Identificação':'Exercício '+prev.num}</button>`:`<span></span>`)+
+      (next?`<button class="next" onclick="go('${next.id}')">${next.id==='ident'?'Identificação':'Exercício '+next.num} →</button>`
+           :`<button class="next" onclick="gerarPDF()">Gerar PDF para entrega →</button>`);
+    sec.appendChild(nav);
+  });
+}
+
+/* ---------- IDENTIFICAÇÃO ---------- */
+function refCard(){
+  if(state.caseIndex===""||!CASES[state.caseIndex]) return "";
+  const c=CASES[state.caseIndex];
+  return `<div class="card" style="border-left:4px solid var(--teal)">
+    <div class="subhead"><span class="bar"></span>Referência do Caderno <span class="mini" style="font-weight:400">— consulte ao preencher os exercícios (ex.: "ver descrição" no Exercício 5)</span></div>
+    <div class="reffields">
+      <div><span class="reflab">Empresa / setor</span>${esc(c.empresa)} · ${esc(c.setor)} · ${esc(c.tipoEmpresa)}</div>
+      <div><span class="reflab">Produto</span>${esc(c.produto)} — ${esc(c.categoria)} · marca ${esc(c.marca)}</div>
+      <div><span class="reflab">Embalagem / especificação</span>${esc(c.embalagem)}</div>
+      <div><span class="reflab">Observações do produto</span>${esc(c.obsProduto)}</div>
+      <div><span class="reflab">Persona</span><b>${esc(c.persona)}</b> — ${esc(c.funcao)} · ${esc(c.tipoCliente)}</div>
+      <div><span class="reflab">Descrição da persona</span>${esc(c.descricao)}</div>
+      <div><span class="reflab">Contexto de compra e uso</span>${esc(c.ctxCompra)}</div>
+      <div><span class="reflab">Expectativas e preocupações</span>${esc(c.expectativas)}</div>
+      <div><span class="reflab">Situação de decisão (gatilho)</span><i>${esc(c.gatilho)}</i></div>
+    </div>
+  </div>`;
+}
+function secIdent(){
+  const m=state.ident.members;
+  let rows="";
+  for(let i=0;i<6;i++){
+    rows+=`<tr><td class="rowlabel">${i+1}</td>
+      <td><input type="text" data-bind="ident.members.${i}.n" placeholder="Nome do participante"></td>
+      <td><input type="text" data-bind="ident.members.${i}.t" placeholder="Turma / Cidade"></td></tr>`;
+  }
+  let opts=`<option value="">— escolha o produto —</option>`;
+  CASES.forEach((c,i)=>{opts+=`<option value="${i}">${esc(c.rotulo)}</option>`;});
+  return `<section class="section" id="sec-ident">
+    <div class="card">
+      <div class="exhead"><div class="exnum">·</div><div>
+        <div class="bloco">Trabalho em grupo · até 6 participantes</div>
+        <h2>Identificação do Grupo</h2></div></div>
+      <p class="lead">Os dados do grupo abaixo foram definidos na abertura e identificam o arquivamento do trabalho. Preencha a lista de participantes. A entrega final é feita por <strong>PDF</strong> ao WhatsApp do professor.</p>
+      <div class="fieldgrid lockfield" style="grid-template-columns:repeat(4,1fr)">
+        <div class="field"><label>MBA</label><input type="text" data-bind="ident.mba" readonly></div>
+        <div class="field"><label>Turma</label><input type="text" data-bind="ident.turma" readonly></div>
+        <div class="field"><label>Cidade</label><input type="text" data-bind="ident.cidades" readonly></div>
+        <div class="field"><label>Grupo nº</label><input type="text" data-bind="ident.grupo" readonly></div>
+      </div>
+      <div class="deliverybox" style="margin:14px 0">
+        <h4>📁 Identificador de arquivamento &amp; entrega</h4>
+        <p>Nome padronizado deste trabalho (data de abertura primeiro, para ordenar na pasta):</p>
+        <p style="font-family:'Fraunces',serif;font-size:15px;color:var(--teal-d);font-weight:700;margin:6px 0">${esc(archiveId())}</p>
+        ${driveEnabled()
+          ? `<p>O progresso é salvo automaticamente no <b>Google Drive do professor</b> e pode ser retomado de <b>qualquer computador</b> com os dados do grupo e a <b>senha</b>.</p>
+             <p style="margin-top:6px">A avaliação é feita no próprio arquivo (campo “Comentários do Professor”). O envio de PDF pelo WhatsApp é <b>opcional</b> — serve como cópia/recibo.</p>`
+          : `<p>O progresso é salvo automaticamente <b>neste navegador</b> conforme você preenche. Para continuar em outra aula, reabra o app no <b>mesmo computador/navegador</b>, informe os dados do grupo e a <b>senha</b>.</p>
+             <p style="margin-top:6px">Entrega final para validar a nota: gere o <b>PDF</b> (botão no topo ou ao fim do Exercício 8) e envie ao WhatsApp do professor — <span class="wa">55 21 98747-6366</span>.</p>`}
+      </div>
+      <div class="subhead"><span class="bar"></span>Participantes</div>
+      <table class="tbl"><thead><tr><th style="width:34px">#</th><th>Nome</th><th style="width:38%">Turma / Cidade</th></tr></thead><tbody>${rows}</tbody></table>
+    </div>
+
+    <div class="card">
+      <div class="subhead"><span class="bar"></span>Escolha do Produto (Caderno de Empresa, Produto e Persona)</div>
+      <div class="callout teal"><strong>Como funciona:</strong> escolha o <strong>Produto</strong> no menu abaixo. Ao escolher, os campos <strong>Empresa, Produto, Persona, Contexto e Situação de decisão</strong> são <strong>preenchidos automaticamente</strong> a partir do Caderno e o cartão de referência aparece para consulta. A Empresa, o Produto e a Persona serão os <strong>mesmos do Exercício 1 ao 8</strong> e não poderão ser trocados.</div>
+      <div class="field" style="margin-bottom:14px"><label>Produto (menu suspenso — 8 opções do Caderno)</label>
+        <select id="caseSelect">${opts}</select></div>
+      <div class="fieldgrid" style="grid-template-columns:1fr 1fr">
+        <div class="field"><label>Empresa <span class="hint">— preenchido automaticamente</span></label><input type="text" data-bind="empresa" placeholder="Selecione o produto acima"></div>
+        <div class="field"><label>Produto analisado <span class="hint">— preenchido automaticamente</span></label><input type="text" data-bind="produto" placeholder="Selecione o produto acima"></div>
+        <div class="field"><label>Persona <span class="hint">— preenchido automaticamente</span></label><input type="text" data-bind="persona" placeholder="Selecione o produto acima"></div>
+        <div class="field"><label>Contexto de mercado <span class="hint">— preenchido automaticamente</span></label><input type="text" data-bind="ctx" placeholder="Selecione o produto acima"></div>
+        <div class="field" style="grid-column:1/-1"><label>Situação de decisão (gatilho) <span class="hint">— preenchido automaticamente; pode ajustar</span></label>${ta('gatilho','Selecione o produto acima')}</div>
+      </div>
+    </div>
+    <div id="refcard">${refCard()}</div>
+  </section>`;
+}
+function attachIdent(){
+  const sel=document.getElementById('caseSelect');
+  if(!sel)return;
+  sel.value=state.caseIndex===""?"":String(state.caseIndex);
+  sel.addEventListener('change',()=>{
+    const i=sel.value;state.caseIndex=i;
+    if(i!==""&&CASES[i]){const c=CASES[i];
+      state.empresa=c.empresa;state.produto=c.produto;state.persona=c.persona;state.ctx=c.ctx;state.gatilho=c.gatilho;}
+    save();renderAll();go('ident');
+  });
+}
+
+/* ---------- EXERCÍCIO 1 ---------- */
+function secEx1(){
+  // item 1: tabela com todas as tarefas por fluxo
+  let body1="";
+  FLUXOS.forEach(f=>{
+    const tasks=TASKS_BY_FLUX[f.id]||[];
+    tasks.forEach((t,ti)=>{
+      const key=f.id+':'+ti;const o=state.ex1[key]||{};
+      const flCell=ti===0?`<td class="rowlabel flux" rowspan="${tasks.length}" title="${esc(f.desc)}">${f.nome}</td>`:"";
+      const crit=o.crit||"";
+      body1+=`<tr>${flCell}
+        <td class="taskcell">${esc(t)}</td>
+        <td>${ta('ex1.'+key+'.signif')}</td>
+        <td style="text-align:center"><div class="chips">${[3,2,1].map(n=>`<span class="chip c${n} ${crit==n?'sel':''}" data-crit="${key}:${n}">${n}</span>`).join('')}</div></td>
+        <td>${ta('ex1.'+key+'.just')}</td></tr>`;
+    });
+  });
+  // item 2: alocação — todas as tarefas com checkbox de criticidade
+  let body2="";
+  FLUXOS.forEach(f=>{
+    const tasks=TASKS_BY_FLUX[f.id]||[];
+    tasks.forEach((t,ti)=>{
+      const key=f.id+':'+ti;const o=state.ex1aloc[key]||{};
+      const flCell=ti===0?`<td class="rowlabel flux" rowspan="${tasks.length}">${f.nome}</td>`:"";
+      body2+=`<tr>${flCell}
+        <td class="taskcell">${esc(t)}</td>
+        <td style="text-align:center"><input type="checkbox" class="critchk" data-critica="${key}" ${o.critica?'checked':''}></td>
+        <td>${ta('ex1aloc.'+key+'.exec')}</td>
+        <td>${ta('ex1aloc.'+key+'.obs')}</td></tr>`;
+    });
+  });
+  return `<section class="section" id="sec-ex1">
+    <div class="card">
+      <div class="exhead"><div class="exnum">1</div><div>
+        <div class="bloco">Bloco · Fundamentos do canal como sistema de tarefas</div>
+        <h2>Diagnóstico Sistêmico de Impacto das Tarefas Distributivas</h2></div></div>
+      <div data-ctx>${ctxbar()}</div>
+      <p class="lead">O objetivo <strong>não é desenhar o canal</strong>, e sim diagnosticar o esforço (as tarefas) que precisa existir para a distribuição ocorrer — e indicar <em>quem</em> deveria executá-las.</p>
+
+      <div class="subhead"><span class="bar"></span>1. Tarefas distributivas e criticidade</div>
+      <div class="critlegend">
+        <strong>Níveis de criticidade:</strong>
+        <span><b class="c3b">3</b> Alta criticidade — impacto muito elevado</span>
+        <span><b class="c2b">2</b> Criticidade moderada — impacto relevante, mas administrável</span>
+        <span><b class="c1b">1</b> Baixa criticidade — impacto limitado ou facilmente absorvido</span>
+      </div>
+      <p class="mini">Para cada tarefa distributiva de cada fluxo, registre o que ela significa nesta empresa e o nível de criticidade.</p>
+      <table class="tbl tbl-ex1"><thead><tr>
+        <th style="width:11%">Fluxo</th><th style="width:17%">Tarefa distributiva</th><th>O que significa nesta empresa?</th>
+        <th style="width:120px">Criticidade</th><th style="width:26%">Justificativa do nível</th></tr></thead>
+        <tbody>${body1}</tbody></table>
+
+      <div class="subhead"><span class="bar"></span>2. Alocação das responsabilidades no canal</div>
+      <p class="mini">Marque as tarefas que o grupo julgar <strong>críticas</strong> e, para elas, indique os possíveis executores (fabricante, distribuidor/atacadista, varejo, representante, operador logístico, instituição financeira…) e as observações relevantes (eficiência, especialização, risco, custo).</p>
+      <table class="tbl tbl-ex1"><thead><tr>
+        <th style="width:11%">Fluxo</th><th style="width:17%">Tarefa distributiva</th><th style="width:70px">Crítica?</th>
+        <th style="width:30%">Possíveis executores no canal</th><th>Observações relevantes</th></tr></thead>
+        <tbody>${body2}</tbody></table>
+
+      <div class="callout">💡 <strong>3. Implicações gerenciais relevantes:</strong> use a coluna de <strong>observações relevantes</strong> para apontar quais fluxos tendem a ser mais críticos neste contexto e as potenciais fontes de custo, risco ou conflito associadas a executá-los.</div>
+    </div>
+  </section>`;
+}
+function attachEx1(){
+  document.querySelectorAll('[data-crit]').forEach(c=>c.addEventListener('click',()=>{
+    const i=c.dataset.crit.lastIndexOf(':');
+    const key=c.dataset.crit.slice(0,i), n=Number(c.dataset.crit.slice(i+1));
+    if(!state.ex1[key])state.ex1[key]={};
+    state.ex1[key].crit=(state.ex1[key].crit==n)?"":n;
+    save();
+    // atualiza chips da linha
+    c.parentNode.querySelectorAll('.chip').forEach(x=>{
+      const xi=x.dataset.crit.lastIndexOf(':');const xn=Number(x.dataset.crit.slice(xi+1));
+      x.classList.toggle('sel',state.ex1[key].crit==xn);
+    });
+  }));
+  document.querySelectorAll('[data-critica]').forEach(ch=>ch.addEventListener('change',()=>{
+    const key=ch.dataset.critica;
+    if(!state.ex1aloc[key])state.ex1aloc[key]={};
+    state.ex1aloc[key].critica=ch.checked;save();
+  }));
+}
+
+/* ---------- EXERCÍCIO 2 ---------- */
+function secEx2(){
+  const svc=SERVICOS.map(s=>{
+    const o=state.ex2[s.id]||{};
+    const niveis=s.niveis.map((nv,i)=>`<div class="lvl ${o.nivel==i?'sel':''}" data-lvl="${s.id}:${i}"><div class="lt">${nv}</div></div>`).join('');
+    return `<div class="svc">
+      <div class="svctitle"><span class="n">${s.id.slice(1)}</span>${s.nome} <span class="mini" style="font-weight:400">— ${s.sub}</span></div>
+      <div class="qlabel">Nível exigido pela persona (marque um):</div>
+      <div class="lvlrow">${niveis}</div>
+      <div class="qlabel">${s.q_evid}</div>${ta('ex2.'+s.id+'.evid')}
+      <div class="qlabel">${s.q_canal}</div>${ta('ex2.'+s.id+'.canal')}
+      <div class="qlabel">${s.q_impl}</div>${ta('ex2.'+s.id+'.impl')}
+    </div>`;
+  }).join('');
+  return `<section class="section" id="sec-ex2">
+    <div class="card">
+      <div class="exhead"><div class="exnum">2</div><div>
+        <div class="bloco">Bloco · Valor para o mercado (persona)</div>
+        <h2>Serviços de Distribuição Exigidos pelo Cliente</h2></div></div>
+      <div data-ctx>${ctxbar()}</div>
+      <div class="callout teal">Serviços de distribuição <strong>não são escolha do canal</strong> — são exigências do mercado-alvo. Não existe serviço "gratuito": quanto maior o nível exigido, maior o custo, a complexidade e a intensidade dos fluxos distributivos.</div>
+      ${svc}
+      <div class="subhead"><span class="bar"></span>Síntese obrigatória</div>
+      <div class="field"><label>Quais serviços NÃO podem falhar para esta persona? (máx. 3)</label>${ta('ex2sint.naofalha')}</div>
+      <div class="field" style="margin-top:10px"><label>Qual serviço é o maior custo estrutural para o canal? Por quê?</label>${ta('ex2sint.maiorcusto')}</div>
+      <div class="field" style="margin-top:10px"><label>Onde existe maior risco de conflito entre custo do canal e expectativa do cliente?</label>${ta('ex2sint.conflito')}</div>
+    </div>
+  </section>`;
+}
+function attachEx2(){
+  document.querySelectorAll('[data-lvl]').forEach(el=>el.addEventListener('click',()=>{
+    const[sid,i]=el.dataset.lvl.split(':');
+    if(!state.ex2[sid])state.ex2[sid]={};
+    state.ex2[sid].nivel=Number(i);save();renderAll();go('ex2');
+  }));
+}
+
+/* ---------- EXERCÍCIO 3 ---------- */
+function secEx3(){
+  const rows=TRADEOFFS.map(t=>{
+    const o=state.ex3[t.id]||{};
+    const pi=(o.prioIdx===0||o.prioIdx===1)?o.prioIdx:"";
+    const opts=`<option value="">— escolher —</option>`+t.prio.map((p,i)=>`<option value="${i}" ${pi===i?'selected':''}>${esc(p)}</option>`).join('');
+    const sac=(pi==="")?'<span class="auto-empty">preenchido automaticamente</span>':esc(t.sacr[pi]);
+    return `<tr><td class="rowlabel">${t.nome}</td>
+      <td><select class="prio-sel" data-prio="${t.id}">${opts}</select></td>
+      <td class="sacr-cell" id="sacr-${t.id}">${sac}</td>
+      <td>${ta('ex3.'+t.id+'.just','Justificativa')}</td></tr>`;
+  }).join('');
+  return `<section class="section" id="sec-ex3">
+    <div class="card">
+      <div class="exhead"><div class="exnum">3</div><div>
+        <div class="bloco">Bloco · Identificação e priorização de trade-offs</div>
+        <h2>Trade-offs Estruturais do Canal</h2></div></div>
+      <div data-ctx>${ctxbar()}</div>
+      <p class="lead">Com base nos exercícios 1 e 2, assuma explicitamente uma posição em cada trade-off: escolha o que será <strong>priorizado</strong> e o sistema indica automaticamente o que será <strong>sacrificado</strong>. Toda escolha sacrifica algo — o foco é a decisão e a justificativa.</p>
+      <table class="tbl tbl-ex3"><thead><tr>
+        <th style="width:18%">Trade-off</th><th style="width:21%">Opção prioritária (OU)</th>
+        <th style="width:21%">Opção sacrificada (OU)</th><th>Justificativa</th></tr></thead>
+        <tbody>${rows}</tbody></table>
+      <p class="mini" style="margin-top:6px">A coluna <strong>Opção sacrificada</strong> é preenchida automaticamente conforme a escolha da Opção prioritária.</p>
+
+      <div class="subhead"><span class="bar"></span>Avaliação de coerência</div>
+      <div class="callout teal">As prioridades e sacrifícios assumidos aqui orientarão o desenho final do canal.</div>
+      <div class="field"><label>As prioridades escolhidas são coerentes com os serviços desejados pelo cliente?</label>${ta('ex3coer.q1')}</div>
+      <div class="field" style="margin-top:10px"><label>Há trade-offs assumidos sem consciência explícita?</label>${ta('ex3coer.q2')}</div>
+      <div class="field" style="margin-top:10px"><label>Algum trade-off parece excessivo ou inconsistente com o contexto do mercado?</label>${ta('ex3coer.q3')}</div>
+    </div>
+  </section>`;
+}
+function attachEx3(){
+  document.querySelectorAll('[data-prio]').forEach(sel=>sel.addEventListener('change',()=>{
+    const id=sel.dataset.prio;const v=sel.value;
+    if(!state.ex3[id])state.ex3[id]={};
+    state.ex3[id].prioIdx=(v==="")?undefined:Number(v);
+    const t=TRADEOFFS.find(x=>x.id===id);
+    const cell=document.getElementById('sacr-'+id);
+    if(cell)cell.innerHTML=(v==="")?'<span class="auto-empty">preenchido automaticamente</span>':esc(t.sacr[Number(v)]);
+    save();
+  }));
+}
+
+/* ---------- EXERCÍCIO 4 (41 variáveis + score) ---------- */
+function splitPole(s){const i=s.indexOf(' — ');return i<0?{lab:s,desc:""}:{lab:s.slice(0,i),desc:s.slice(i+3)};}
+function secEx4(){
+  const groups=VARGROUPS.map(g=>{
+    const col=GROUP_COLORS[g.key];
+    const rows=g.vars.map(v=>{
+      const cur=state.ex4[v.id]||0;
+      const d=splitPole(v.dir), n=splitPole(v.ind);
+      const cells=[1,2,3].map(num=>`<button class="vcell ${cur==num?'sel':''}" data-var="${v.id}:${num}">${num}</button>`).join('');
+      return `<div class="varitem">
+        <div class="varhead"><span class="varname">${v.nome}</span><span class="varexp">${v.exp}</span></div>
+        <div class="vargrid">
+          <div class="pole pole-l"><b>${esc(d.lab)}</b>${d.desc?`<span>${esc(d.desc)}</span>`:""}</div>
+          <div class="cells">${cells}</div>
+          <div class="pole pole-r"><b>${esc(n.lab)}</b>${n.desc?`<span>${esc(n.desc)}</span>`:""}</div>
+        </div>
+        <div class="celltips"><span>1 · favorece direto</span><span>2 · não se posiciona</span><span>3 · favorece indireto</span></div>
+      </div>`;
+    }).join('');
+    return `<details class="varblock" open style="--gc:${col.c};--gcs:${col.soft}">
+      <summary><span class="chev">▸</span>${g.nome} <span class="mini" style="font-weight:400;opacity:.8">(${g.vars.length} variáveis)</span>
+        <span class="gtot" id="gtot-${g.key}">0</span></summary>
+      <div class="varlist">${rows}</div></details>`;
+  }).join('');
+  return `<section class="section" id="sec-ex4">
+    <div class="card">
+      <div class="exhead"><div class="exnum">4</div><div>
+        <div class="bloco">Bloco · Da estrutura à viabilidade do canal</div>
+        <h2>Variáveis que Afetam a Decisão de Canal</h2></div></div>
+      <div data-ctx>${ctxbar()}</div>
+      <p class="lead">Para cada variável, clique na célula <strong>1</strong> (favorece canal mais <em>direto</em>), <strong>2</strong> (não se posiciona claramente) ou <strong>3</strong> (favorece canal mais <em>indireto</em>). Os pólos à esquerda e à direita orientam o significado de cada extremo. Não há resposta certa por variável — o que importa é a <strong>consistência interna do raciocínio</strong>. A soma das 41 variáveis indica uma tendência estrutural; <strong>ela apoia a decisão, não a substitui</strong>.</p>
+      ${groups}
+      <div class="scorewrap"><div class="scorecard">
+        <div class="scoregrid" id="scoregrid"></div>
+        <div class="gauge"><div class="needle" id="needle" style="left:0%"></div></div>
+        <div class="gaugelabels"><span>41 · mais direto</span><span>≤58 direto · 59–64 híbrido · ≥65 indireto</span><span>indireto · 123</span></div>
+        <div class="verdict">
+          <div><span class="total" id="ex4total">0</span> <span class="totlab">soma · <b id="ex4count">0</b> respondidas</span></div>
+          <span class="tag incompleto" id="ex4tag">aguardando</span>
+        </div>
+      </div></div>
+
+      <div class="subhead"><span class="bar"></span>Interpretação e decisão do grupo</div>
+      <div class="field"><label>Conclusão do exercício — a soma indica canal direto, indireto ou híbrido? Justifique com base nas variáveis.</label>${ta('ex4concl.tendencia')}</div>
+      <div class="field" style="margin-top:10px"><label>Decisão estratégica do grupo para este produto/empresa/persona — direto, indireto ou híbrido? Justifique.</label>${ta('ex4concl.decisao')}</div>
+    </div>
+  </section>`;
+}
+function computeEx4(){
+  const totals={};let grand=0,count=0;
+  VARGROUPS.forEach(g=>{let t=0;g.vars.forEach(v=>{const s=state.ex4[v.id]||0;if(s){t+=s;count++;}});totals[g.key]=t;grand+=t;});
+  return {totals,grand,count};
+}
+function renderEx4Score(){
+  const{totals,grand,count}=computeEx4();
+  VARGROUPS.forEach(g=>{const el=document.getElementById('gtot-'+g.key);if(el)el.textContent=totals[g.key];});
+  const grid=document.getElementById('scoregrid');
+  if(grid){grid.innerHTML=VARGROUPS.map(g=>{const maxv=g.vars.length*3;const col=GROUP_COLORS[g.key];
+    return `<div class="scell" style="border-top:3px solid ${col.c}"><div class="lab">${g.nome.replace('Variáveis ','').replace('Variáveis','').replace('sobre o ','')}</div>
+      <div class="val" style="color:${col.c}">${totals[g.key]}</div><div class="max">máx ${maxv}</div></div>`;}).join('');}
+  const tot=document.getElementById('ex4total');if(tot)tot.textContent=grand;
+  const cnt=document.getElementById('ex4count');if(cnt)cnt.textContent=count+'/'+TOTAL_VARS;
+  const min=TOTAL_VARS, max=TOTAL_VARS*3;
+  const pos=count===0?0:Math.max(0,Math.min(100,((grand-min)/(max-min))*100));
+  const nd=document.getElementById('needle');if(nd)nd.style.left=pos+'%';
+  const tag=document.getElementById('ex4tag');
+  if(tag){
+    if(count<TOTAL_VARS){tag.className='tag incompleto';tag.textContent=`faltam ${TOTAL_VARS-count} variáveis`;}
+    else if(grand<=58){tag.className='tag direto';tag.textContent='Tendência: CANAL DIRETO';}
+    else if(grand<=64){tag.className='tag hibrido';tag.textContent='Tendência: ZONA HÍBRIDA';}
+    else{tag.className='tag indireto';tag.textContent='Tendência: CANAL INDIRETO';}
+  }
+}
+function attachEx4(){
+  document.querySelectorAll('[data-var]').forEach(b=>b.addEventListener('click',()=>{
+    const[id,n]=b.dataset.var.split(':');
+    state.ex4[id]=(state.ex4[id]==Number(n))?0:Number(n);
+    save();
+    const grp=b.closest('.cells').querySelectorAll('.vcell');
+    grp.forEach(x=>{const xn=x.dataset.var.split(':')[1];x.classList.toggle('sel',state.ex4[id]==Number(xn));});
+    renderEx4Score();
+  }));
+  renderEx4Score();
+}
+
+/* ---------- EXERCÍCIO 5 ---------- */
+function secEx5(){
+  const x=state.ex5;
+  const bullet=(na,nb,mid,pa,pb)=>`<tr><td class="rowlabel" style="white-space:normal">${na}</td>
+    <td>${ta('ex5.'+pa,'')}</td><td style="text-align:center;width:60px" class="rowlabel">${mid}</td>
+    <td class="rowlabel" style="white-space:normal;width:90px">${nb}</td><td>${ta('ex5.'+pb,'')}</td></tr>`;
+  return `<section class="section" id="sec-ex5">
+    <div class="card">
+      <div class="exhead"><div class="exnum">5</div><div>
+        <div class="bloco">Bloco · Desenho da estrutura final do canal</div>
+        <h2>Proposta de Estrutura de Canal</h2></div></div>
+      <div data-ctx>${ctxbar()}</div>
+      <p class="lead">Transforme as análises anteriores em uma <strong>proposta de estrutura</strong> (não operacional). Indique níveis e tipos genéricos de intermediários. <strong>Não</strong> escolha intermediários específicos, governança ou execução de tarefas — isso vem depois.</p>
+      <table class="tbl"><tbody>
+        <tr><td class="rowlabel" style="width:34%">Origem (fabricante / empresa)</td><td>${tx('ex5.origem')}</td></tr>
+        <tr><td class="rowlabel">Cliente-alvo (persona, segmento)</td><td>${ta('ex5.cliente')}</td></tr>
+        <tr><td class="rowlabel">Níveis do canal (0, 1 ou 2)</td><td>${tx('ex5.niveis','Ex.: 2 intermediários')}</td></tr>
+        <tr><td class="rowlabel">Tipos de intermediários (genéricos)</td><td>${ta('ex5.tipos','distribuidor / atacadista / revenda / dealer / varejo / marketplace…')}</td></tr>
+        <tr><td class="rowlabel">Quantos caminhos (1 = direto/indireto · 2 = híbrido)</td><td>${tx('ex5.caminhos','Ex.: 1 (monocanal) ou 2 (híbrido)')}</td></tr>
+      </tbody></table>
+      <div class="field" style="margin-top:14px"><label>Diagrama simples (descreva o caminho do canal) <span class="hint">— opcional; descreva ou esquematize em texto</span></label>${ta('ex5.diagrama','Ex.: Fabricante → Distribuidor regional → Varejo → Persona')}</div>
+
+      <div class="subhead"><span class="bar"></span>Justificativa em 5 conexões</div>
+      <p class="mini">Argumentação curta, lógica e conectada — não texto longo nem justificativa genérica.</p>
+      <table class="tbl"><thead><tr><th style="width:18%"></th><th>Constatação</th><th></th><th></th><th>Consequência</th></tr></thead><tbody>
+        ${bullet('1 · Variáveis indicam <span class="exref">(Exercício 4)</span>','favorece','→','b1a','b1b')}
+        ${bullet('2 · Serviço crítico é <span class="exref">(Exercício 2)</span>','exige','→','b2a','b2b')}
+        ${bullet('3 · Trade-off aceito é <span class="exref">(Exercício 3)</span>','implica','→','b3a','b3b')}
+        ${bullet('4 · Persona compra de forma <span class="exref">(ver descrição)</span>','implica','→','b4a','b4b')}
+        ${bullet('5 · Produto exige <span class="exref">(ver descrição)</span>','favorece','→','b5a','b5b')}
+      </tbody></table>
+    </div>
+  </section>`;
+}
+
+/* ---------- EXERCÍCIO 6 ---------- */
+function secEx6(){
+  return `<section class="section" id="sec-ex6">
+    <div class="card">
+      <div class="exhead"><div class="exnum">6</div><div>
+        <div class="bloco">Bloco · Alocação de tarefas e governança</div>
+        <h2>Quem Faz o Quê e Como se Governa</h2></div></div>
+      <div data-ctx>${ctxbar()}</div>
+      <p class="lead">Para cada tarefa distributiva crítica, indique o responsável principal, a lógica de governança predominante (diretrizes, SLA, contrato, certificação, autonomia…) e uma justificativa curta.</p>
+      <table class="tbl"><thead><tr>
+        <th style="width:26%">Tarefa distributiva</th><th style="width:22%">Responsável principal</th>
+        <th style="width:22%">Governança predominante</th><th>Justificativa curta</th><th style="width:30px"></th></tr></thead>
+        <tbody id="ex6body"></tbody></table>
+      <button class="addrow" id="ex6add">+ adicionar tarefa</button>
+      <details class="varblock" style="margin-top:16px"><summary><span class="chev">▸</span>Ver exemplo de referência (produto técnico B2B híbrido)</summary>
+        <div style="padding:12px 16px;font-size:12.3px;color:var(--ink-soft);line-height:1.6">
+        <b>Geração de demanda</b> → Fabricante (diretrizes + SLA) · controle da mensagem estratégica<br>
+        <b>Prospecção/pré-venda técnica</b> → Distribuidor (metas + certificação) · proximidade e conhecimento local<br>
+        <b>Definição de preços</b> → Fabricante (diretrizes) · evita conflito e canibalização<br>
+        <b>Transporte e entrega</b> → Operador logístico (contrato + SLA) · especialização e menor risco<br>
+        <b>Cobrança e crédito</b> → Agente financeiro (contrato + indicadores) · reduz risco financeiro</div>
+      </details>
+    </div>
+  </section>`;
+}
+function ex6RowHTML(idx){
+  return `<tr><td>${ta('ex6.rows.'+idx+'.tarefa')}</td><td>${ta('ex6.rows.'+idx+'.resp')}</td>
+    <td>${ta('ex6.rows.'+idx+'.gov')}</td><td>${ta('ex6.rows.'+idx+'.just')}</td>
+    <td><button class="delbtn" data-del6="${idx}">✕</button></td></tr>`;
+}
+function renderEx6(){
+  const body=document.getElementById('ex6body');if(!body)return;
+  if(state.ex6.rows.length===0){for(let i=0;i<6;i++)state.ex6.rows.push({tarefa:"",resp:"",gov:"",just:""});}
+  body.innerHTML=state.ex6.rows.map((r,i)=>ex6RowHTML(i)).join('');
+  bindInputs(body);
+  body.querySelectorAll('[data-del6]').forEach(b=>b.addEventListener('click',()=>{state.ex6.rows.splice(b.dataset.del6,1);save();renderEx6();}));
+}
+function attachEx6(){renderEx6();const a=document.getElementById('ex6add');if(a)a.addEventListener('click',()=>{state.ex6.rows.push({tarefa:"",resp:"",gov:"",just:""});save();renderEx6();});}
+
+/* ---------- EXERCÍCIO 7 ---------- */
+function secEx7(){
+  return `<section class="section" id="sec-ex7">
+    <div class="card">
+      <div class="exhead"><div class="exnum">7</div><div>
+        <div class="bloco">Bloco · Avaliação de intermediários</div>
+        <h2>Intermediários e Agentes Facilitadores</h2></div></div>
+      <div data-ctx>${ctxbar()}</div>
+      <p class="lead">Considerando a estrutura definida, descreva os intermediários necessários, os critérios-chave de escolha e os principais riscos. Lembre: o intermediário "ideal" depende do papel esperado no canal — não apenas de volume ou preço.</p>
+
+      <div class="subhead"><span class="bar"></span>Intermediários comerciais <span class="mini" style="font-weight:400">(assumem propriedade / promovem / vendem)</span></div>
+      <table class="tbl"><thead><tr><th style="width:30%">Tipo de intermediário</th><th style="width:35%">Critério-chave para a escolha</th><th>Principais riscos</th><th style="width:30px"></th></tr></thead>
+        <tbody id="ex7combody"></tbody></table>
+      <button class="addrow" id="ex7comadd">+ adicionar intermediário comercial</button>
+
+      <div class="subhead"><span class="bar"></span>Agentes facilitadores <span class="mini" style="font-weight:400">(executam tarefas por delegação, sem posse)</span></div>
+      <table class="tbl"><thead><tr><th style="width:30%">Tipo de agente facilitador</th><th style="width:35%">Critérios gerais de escolha</th><th>Riscos principais</th><th style="width:30px"></th></tr></thead>
+        <tbody id="ex7facbody"></tbody></table>
+      <button class="addrow" id="ex7facadd">+ adicionar agente facilitador</button>
+    </div>
+  </section>`;
+}
+function ex7RowHTML(scope,idx){
+  return `<tr><td>${ta(scope+'.rows.'+idx+'.tipo')}</td><td>${ta(scope+'.rows.'+idx+'.criterio')}</td>
+    <td>${ta(scope+'.rows.'+idx+'.risco')}</td>
+    <td><button class="delbtn" data-del7="${scope}:${idx}">✕</button></td></tr>`;
+}
+function renderEx7(){
+  const cb=document.getElementById('ex7combody'),fb=document.getElementById('ex7facbody');
+  if(!cb||!fb)return;
+  if(state.ex7com.rows.length===0)for(let i=0;i<3;i++)state.ex7com.rows.push({tipo:"",criterio:"",risco:""});
+  if(state.ex7fac.rows.length===0)for(let i=0;i<3;i++)state.ex7fac.rows.push({tipo:"",criterio:"",risco:""});
+  cb.innerHTML=state.ex7com.rows.map((r,i)=>ex7RowHTML('ex7com',i)).join('');
+  fb.innerHTML=state.ex7fac.rows.map((r,i)=>ex7RowHTML('ex7fac',i)).join('');
+  bindInputs(cb);bindInputs(fb);
+  document.querySelectorAll('[data-del7]').forEach(b=>b.addEventListener('click',()=>{
+    const[sc,i]=b.dataset.del7.split(':');state[sc].rows.splice(i,1);save();renderEx7();}));
+}
+function attachEx7(){
+  renderEx7();
+  const ca=document.getElementById('ex7comadd');if(ca)ca.addEventListener('click',()=>{state.ex7com.rows.push({tipo:"",criterio:"",risco:""});save();renderEx7();});
+  const fa=document.getElementById('ex7facadd');if(fa)fa.addEventListener('click',()=>{state.ex7fac.rows.push({tipo:"",criterio:"",risco:""});save();renderEx7();});
+}
+
+/* ---------- EXERCÍCIO 8 ---------- */
+function secEx8(){
+  return `<section class="section" id="sec-ex8">
+    <div class="card">
+      <div class="exhead"><div class="exnum">8</div><div>
+        <div class="bloco">Bloco · Gestão do canal ao longo do tempo</div>
+        <h2>Evolução, Gatilhos de Ajuste e Conflitos</h2></div></div>
+      <div data-ctx>${ctxbar()}</div>
+      <p class="lead">Antecipe ajustes estruturais, riscos de conflito e decisões de governança conforme o canal evolui. Para cada situação futura, descreva o impacto no canal e o ajuste necessário.</p>
+      <table class="tbl"><thead><tr><th style="width:32%">Situação futura</th><th style="width:32%">Impacto no canal</th><th>Ajuste necessário</th><th style="width:30px"></th></tr></thead>
+        <tbody id="ex8body"></tbody></table>
+      <button class="addrow" id="ex8add">+ adicionar situação</button>
+      <details class="varblock" style="margin-top:16px"><summary><span class="chev">▸</span>Ver exemplos de gatilhos</summary>
+        <div style="padding:12px 16px;font-size:12.3px;color:var(--ink-soft);line-height:1.6">
+        Crescimento acelerado em novas regiões · Aumento da complexidade técnica do portfólio · Entrada de concorrentes digitais agressivos · Migração para compras híbridas (online + consultiva) · Pressão por redução de custos no cliente final.</div>
+      </details>
+      <div class="callout teal" style="margin-top:18px">${driveEnabled()
+        ? `🎓 Concluídos os 8 exercícios, o trabalho já está salvo no <strong>Google Drive do professor</strong> (arquivo <strong>${esc(archiveId())}</strong>) e será avaliado no campo abaixo. Gerar o <strong>PDF</strong> é opcional.`
+        : `🎓 Concluídos os 8 exercícios, gere o <strong>PDF</strong> (botão no topo) e envie ao WhatsApp do professor — <strong>55 21 98747-6366</strong>. O arquivo será nomeado automaticamente como <strong>${esc(archiveId())}</strong>.`}</div>
+
+      <div class="profbox">
+        <h4>✍️ Comentários do Professor — Avaliação</h4>
+        <p class="mini" style="margin-bottom:8px">Espaço reservado para a avaliação. Este campo é preenchido pelo professor.</p>
+        <div class="field"><label>Comentários</label>${ta('coment.texto','(a ser preenchido pelo professor)')}</div>
+        <div class="field" style="margin-top:10px;max-width:220px"><label>Nota / conceito</label>${tx('coment.nota','')}</div>
+      </div>
+    </div>
+  </section>`;
+}
+function ex8RowHTML(idx){
+  return `<tr><td>${ta('ex8.rows.'+idx+'.sit')}</td><td>${ta('ex8.rows.'+idx+'.impacto')}</td>
+    <td>${ta('ex8.rows.'+idx+'.ajuste')}</td><td><button class="delbtn" data-del8="${idx}">✕</button></td></tr>`;
+}
+function renderEx8(){
+  const body=document.getElementById('ex8body');if(!body)return;
+  if(state.ex8.rows.length===0)for(let i=0;i<5;i++)state.ex8.rows.push({sit:"",impacto:"",ajuste:""});
+  body.innerHTML=state.ex8.rows.map((r,i)=>ex8RowHTML(i)).join('');
+  bindInputs(body);
+  body.querySelectorAll('[data-del8]').forEach(b=>b.addEventListener('click',()=>{state.ex8.rows.splice(b.dataset.del8,1);save();renderEx8();}));
+}
+function attachEx8(){renderEx8();const a=document.getElementById('ex8add');if(a)a.addEventListener('click',()=>{state.ex8.rows.push({sit:"",impacto:"",ajuste:""});save();renderEx8();});}
+
+/* ============================================================
+   LOGIN / SESSÃO / PDF / INIT
+   ============================================================ */
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400);}
+
+let gateMode="resume";
+function gateTab(m){
+  gateMode=m;
+  document.getElementById('tab-resume').classList.toggle('active',m==='resume');
+  document.getElementById('tab-new').classList.toggle('active',m==='new');
+  document.getElementById('gatego').textContent=(m==='resume')?'Retomar exercício':'Iniciar novo exercício';
+  document.getElementById('pwhint').textContent=(m==='resume')?'— a senha definida quando o grupo iniciou':'— crie uma senha (anote-a; será pedida para retomar)';
+  document.getElementById('gatemsg').textContent="";
+}
+function storageAvailable(){try{const k="__t";localStorage.setItem(k,"1");localStorage.removeItem(k);return true;}catch(e){return false;}}
+function gateGo(){
+  const mba=document.getElementById('g-mba').value.trim();
+  const turma=document.getElementById('g-turma').value.trim();
+  const cidade=document.getElementById('g-cidade').value.trim();
+  const grupo=document.getElementById('g-grupo').value.trim();
+  const senha=document.getElementById('g-senha').value;
+  const msg=document.getElementById('gatemsg');msg.className="gatemsg";
+  if(!mba||!turma||!cidade||!grupo){msg.textContent="Preencha MBA, Turma, Cidade e Grupo.";return;}
+  if(!senha){msg.textContent="Informe a senha do grupo.";return;}
+  const key=groupKey(mba,turma,cidade,grupo);
+  let localRec=null;try{const raw=localStorage.getItem(key);if(raw)localRec=JSON.parse(raw);}catch(e){}
+
+  if(gateMode==='resume'){
+    // 1) tenta no Google Drive (se configurado)
+    if(driveEnabled()){
+      msg.className="gatemsg ok";msg.textContent="Buscando no Google Drive…";
+      driveLoad(key,senha,function(res){
+        if(res&&res.ok&&res.record){
+          loadRecord(res.record.state||{}, key, res.record.senha||senha);
+          enterWorkbook();return;
+        }
+        if(res&&res.error&&res.error.indexOf('senha')>=0){msg.className="gatemsg";msg.textContent="Senha incorreta para este grupo.";return;}
+        // não encontrado no Drive → tenta cópia local
+        if(localRec){
+          var mestre2 = (PROF_MASTER_LOCAL && senha===PROF_MASTER_LOCAL);
+          if(localRec.password!==senha && !mestre2){msg.className="gatemsg";msg.textContent="Senha incorreta para este grupo.";return;}
+          loadRecord(localRec.state||{}, key, localRec.password||senha);enterWorkbook();return;
+        }
+        msg.className="gatemsg";msg.textContent="Nenhum exercício encontrado para este grupo no Google Drive. Use a aba 'Iniciar novo'.";
+      });
+      return;
+    }
+    // 2) só localStorage
+    if(!storageAvailable()){msg.textContent="Este navegador está bloqueando o armazenamento — abra o app pelo link do professor (não como prévia).";return;}
+    if(!localRec){msg.textContent="Nenhum exercício encontrado para este grupo neste navegador. Use a aba 'Iniciar novo' (ou use o mesmo computador/navegador da última vez).";return;}
+    var mestre = (PROF_MASTER_LOCAL && senha===PROF_MASTER_LOCAL);
+    if(localRec.password!==senha && !mestre){msg.textContent="Senha incorreta para este grupo.";return;}
+    loadRecord(localRec.state||{}, key, localRec.password||senha);enterWorkbook();return;
+  }
+
+  // ----- INICIAR NOVO -----
+  if(localRec){msg.textContent="Já existe um exercício para este grupo neste navegador. Use 'Retomar exercício' com a senha.";return;}
+  state=blankState();
+  state.openedDate=todayStamp();
+  state.ident.mba=mba;state.ident.turma=turma;state.ident.cidades=cidade;state.ident.grupo=grupo;
+  session={key,password:senha,openedDate:state.openedDate};
+  try{localStorage.setItem(key,JSON.stringify({password:senha,openedDate:state.openedDate,savedAt:new Date().toISOString(),state}));}catch(e){}
+  if(driveEnabled())driveSaveNow();
+  enterWorkbook();
+}
+function loadRecord(st, key, senha){
+  state=Object.assign(blankState(), st);
+  if(!state.ident.members)state.ident.members=blankState().ident.members;
+  if(!state.coment)state.coment={texto:"",nota:""};
+  session={key,password:senha,openedDate:state.openedDate};
+  // mantém cópia local de segurança
+  try{localStorage.setItem(key,JSON.stringify({password:senha,openedDate:state.openedDate,savedAt:new Date().toISOString(),state}));}catch(e){}
+}
+function enterWorkbook(){
+  document.getElementById('gate').style.display='none';
+  document.getElementById('wbwrap').style.display='';
+  document.querySelector('.topbar').style.display='';
+  renderNav();renderAll();attachIdent();refreshArchiveId();
+  if(driveEnabled()){const ds=document.getElementById('drivestat');if(ds)ds.style.display='';driveStatus('conectado ao Drive');}
+  go('ident');
+}
+function doLogout(){
+  const rec=driveEnabled()
+    ? 'O progresso já está salvo no <b>Google Drive do professor</b>.'
+    : 'O progresso já está salvo <b>neste navegador</b>.';
+  confirmModal({
+    title:'Tem certeza que deseja sair?',
+    okLabel:'Sim, sair', cancelLabel:'Continuar no exercício',
+    body:`${rec}<div class="recbox"><b>Como retomar este exercício depois:</b><br>
+      1. Abra novamente o app${driveEnabled()?'':' no <b>mesmo computador/navegador</b>'}.<br>
+      2. Na página de abertura, escolha <b>“Retomar exercício”</b>.<br>
+      3. Informe <b>MBA, Turma, Cidade e Grupo nº</b> (os mesmos da identificação) e a <b>senha do grupo</b>.<br>
+      Identificador deste trabalho: <b>${esc(archiveId())}</b></div>`,
+    onOk:function(){
+      save(); if(driveEnabled())driveSaveNow();
+      session=null;
+      document.getElementById('wbwrap').style.display='none';
+      document.getElementById('gate').style.display='flex';
+      document.getElementById('g-senha').value="";
+      gateTab('resume');
+    }
+  });
+}
+function resetAll(){
+  if(!session)return;
+  confirmModal({
+    title:'Apagar o exercício deste grupo?',
+    okLabel:'Apagar definitivamente', cancelLabel:'Cancelar', danger:true,
+    body:`Isto apaga a cópia <b>deste navegador</b>. ${driveEnabled()?'A cópia no Google Drive <b>não</b> é apagada automaticamente.':''} Esta ação não pode ser desfeita.`,
+    onOk:function(){
+      try{localStorage.removeItem(session.key);}catch(e){}
+      session=null;
+      document.getElementById('wbwrap').style.display='none';
+      document.getElementById('gate').style.display='flex';
+      gateTab('resume');
+      toast('Exercício do grupo apagado deste navegador');
+    }
+  });
+}
+
+/* ---------- PDF ---------- */
+function gerarPDF(){
+  // nomeia o arquivo sugerido com o identificador de arquivamento
+  const prev=document.title;
+  document.title=archiveId();
+  go('ex8'); // garante que tudo está no DOM
+  setTimeout(()=>{ window.print(); document.title=prev; }, 120);
+}
+
+/* ---------- auto-crescimento das textareas (evita cortar respostas no PDF) ---------- */
+function autoGrow(el){el.style.height='auto';el.style.height=(el.scrollHeight+2)+'px';}
+function growAll(){document.querySelectorAll('#main textarea').forEach(autoGrow);}
+document.addEventListener('input',e=>{if(e.target.tagName==='TEXTAREA')autoGrow(e.target);});
+window.addEventListener('beforeprint',growAll);
+
+document.addEventListener('DOMContentLoaded',()=>{
+  // começa na página de abertura; esconde a topbar e o workbook
+  document.querySelector('.topbar').style.display='none';
+  document.getElementById('wbwrap').style.display='none';
+  document.getElementById('gate').style.display='flex';
+  gateTab('resume');
+  const note=document.getElementById('gatenote');
+  if(note)note.innerHTML = driveEnabled()
+    ? 'O progresso é salvo automaticamente no <b>Google Drive do professor</b> e pode ser retomado de <b>qualquer computador</b>: basta informar os dados do grupo e a <b>senha</b>. A entrega final é avaliada no próprio arquivo.'
+    : 'O progresso é salvo automaticamente <b>neste navegador</b>. Para retomar em outra aula, use o <b>mesmo computador/navegador</b>, informe os mesmos dados do grupo e a senha. A entrega final é feita em <b>PDF</b> pelo WhatsApp do professor.';
+});
+
+</script>
+</body>
+</html>
